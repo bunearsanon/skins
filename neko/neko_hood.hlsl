@@ -28,7 +28,7 @@ void main(uint3 tid : SV_DispatchThreadID)
         return;
     }
     NkSurface s = nk_surface(style, stored, NK_HOOD_TOP);
-    float3 c = nk_lit(style, w, s, false);
+    float3 c = nk_lit(tid.xy, style, w, s, false);
     cm_mark_glow(tid.xy, smoothstep(0.0, 0.35, s.glow));
     nk_write(tid.xy, c);
 }

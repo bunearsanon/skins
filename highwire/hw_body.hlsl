@@ -20,7 +20,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
     {
         float special = smoothstep(HW_PLAIN + 0.01, HW_PLAIN + 0.05, hw_top(stored));
         float3 colour = sl_to_linear(saturate(stored / HW_PLAIN));
-        float3 cloth = hw_clothes(w, colour, 1.0);
+        float3 cloth = hw_clothes(tid.xy, w, colour, 1.0);
         float3 ice = hw_ice(w, sl_to_linear(stored));
         c = lerp(cloth, ice, special);
     }

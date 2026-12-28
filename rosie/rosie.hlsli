@@ -60,7 +60,11 @@ struct RoTexel
 // To be read before the camera is solved: after it D3DCompile's code reads black (sl_solve_camera).
 float3 ro_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(saturate(cm_base_color(px)));
+#else
     return sl_to_stored(saturate(SavedAlbedo.Load(int3(px, 0)).rgb));
+#endif
 }
 
 RoTexel ro_texel(float3 c)
@@ -186,7 +190,12 @@ float3 ro_shade(uint2 px, float sceneD, RoTexel t, uint legs, float gloss)
     float3 c = 0.0;
     if (t.jelly < 0.99)
     {
-        c = ro_cloth(n, view, albedo, gloss);
+#ifdef CM_HAS_MATERIAL
+        float pbrGloss = gloss > 0.0 ? gloss : saturate(1.0 - cm_roughness(px)) * 0.35;
+#else
+        float pbrGloss = gloss;
+#endif
+        c = ro_cloth(n, view, albedo, pbrGloss);
         if (gloss <= 0.0) // not the glasses
         {
             c += ro_rim_light(px, sceneD, n, view, albedo);

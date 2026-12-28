@@ -5,7 +5,7 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread : SV_GroupIndex)
 {
-    float3 stored = cg_texel(tid.xy);
+    CgTexel t = cg_texel(tid.xy);
     sl_solve_camera(group.xy, thread, EnvState[19]);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
@@ -13,6 +13,6 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
         return;
     }
     CgView w = cg_view(tid.xy, sceneD);
-    float3 c = cg_all(w, stored, 1.0, 0.15, 1.0);
+    float3 c = cg_all(w, t, 1.0, 0.15, 1.0);
     cg_write(tid.xy, c);
 }

@@ -6,12 +6,9 @@
 #include "smooth_light.hlsli"
 #include "metalhead_settings.hlsli"
 
-// ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Everything is the painted colour, with relief and cavities in it, but for two:
-//   Metal is grey with its green turned down to METAL. Nothing else on her has less green than red and blue.
-//   Lenses are pure green, the brightness is their relief.
-// Glossy ink is pure grey, see `mt_ink`.
-static const float MT_METAL = 0.50;
+// ---- texture code -------------------------------------------------------------------------------------------------
+// Metalness and roughness live in `*_mat_dtex.txt` (read via `cm_metalness` / `cm_roughness`).
+// Lenses are pure green, the brightness is their relief. Glossy ink is pure grey, see `mt_ink`.
 
 float mt_power(float x, float e)
 {
@@ -21,7 +18,11 @@ float mt_power(float x, float e)
 // Read this before `mt_view`: fetched after the camera is solved, Proton's D3DCompile returned black (seen on Sugar).
 float3 mt_texel(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return cm_base_color(px);
+#else
     return SavedAlbedo.Load(int3(px, 0)).rgb;
+#endif
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
@@ -116,11 +117,14 @@ float3 mt_lens(float level, MtView w)
     return base * (level * shine) + (0.004 + 0.45 * pow(w.nh, 90.0)) * METALHEAD_LIGHT;
 }
 
-// 0 paint, 1 metal; and what of the texel is no metal
-float mt_is_metal(float3 stored)
+// 0 paint, 1 metal (decoded from GBuffer2 F0 via `cm_metalness`)
+float mt_is_metal(uint2 px)
 {
-    float top = max(max(stored.r, stored.b), 0.05);
-    return smoothstep(0.12, 0.34, (min(stored.r, stored.b) - stored.g) / top);
+#ifdef CM_HAS_MATERIAL
+    return smoothstep(0.30, 0.65, cm_metalness(px));
+#else
+    return 0.0;
+#endif
 }
 
 // ---- output -------------------------------------------------------------------------------------------------------

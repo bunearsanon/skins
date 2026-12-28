@@ -35,7 +35,11 @@ float sg_top(float3 c)
 // Read this before `sg_view`: fetched after it, Proton's D3DCompile returned black (VERIFIED by drawing it).
 float3 sg_texel(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return cm_base_color(px);
+#else
     return SavedAlbedo.Load(int3(px, 0)).rgb;
+#endif
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
@@ -95,15 +99,25 @@ float sg_ramp(SgView w)
     return lerp(RAMP[i], RAMP[i + 1u], x - float(i));
 }
 
-float3 sg_clothes(float3 lin, SgView w)
+float3 sg_clothes(uint2 px, float3 lin, SgView w)
 {
     float g = sl_to_stored(lin).g;
     float level = sl_to_linear(pow(max(g, 1e-3), 1.0 / SG_CURVE).xxx).g;
+#ifdef CM_HAS_MATERIAL
+    float metal = smoothstep(0.25, 0.65, cm_metalness(px));
+    float rough = cm_roughness(px);
+#else
     float metal = smoothstep(0.25, 0.65, lin.b - lin.r);
+    float rough = 0.5;
+#endif
     float white = smoothstep(0.46, 0.55, g) * (1.0 - metal);
     float cover = lin.r * white;
     float moment = saturate(lin.b / max(lin.r, 0.03));
+#ifdef CM_HAS_MATERIAL
+    float gloss = saturate((0.95 - rough) / 0.75) * 0.6 * (1.0 - white) * (1.0 - metal);
+#else
     float gloss = lin.r * (1.0 - white) * (1.0 - metal);
+#endif
 
     // White suit: ClothFuzz (exponent 4, blend 0.25; 0.62 is the mean of its texture), ramp with intensity 0.35, flakes.
     float3 suit = level * float3(1.0, 0.975, 0.945);

@@ -29,12 +29,21 @@ struct SpTexel
     float3 colour; // linear
     float2 numbers; // linear
     float special, face;
+    float metal, rough;
 };
 
 SpTexel sp_texel(uint2 px)
 {
     SpTexel t;
+#ifdef CM_HAS_MATERIAL
+    float3 stored = sl_to_stored(cm_base_color(px));
+    t.metal = smoothstep(0.35, 0.65, cm_metalness(px));
+    t.rough = cm_roughness(px);
+#else
     float3 stored = sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+    t.metal = 0.0;
+    t.rough = 0.7;
+#endif
     t.special = smoothstep(0.76, 0.84, stored.b);
     t.face = 1.0 - step(0.935, stored.b);
     t.colour = sl_to_linear(pow(max(saturate(stored / SP_PLAIN), 1e-4), 1.0 / SP_CURVE));
@@ -155,7 +164,7 @@ float3 sp_ice(SpView w, SpTexel t, float deepness, float3 tint)
 
 // Clothes: jacket, sweater, gloves and shoes tell themselves apart by colour.
 // `sheen` is how much of the jacket's silk and film they have.
-float3 sp_clothes(SpView w, float3 colour, bool cold, float sheen)
+float3 sp_clothes(SpView w, float3 colour, bool cold, float sheen, float metal, float rough)
 {
     float most = sp_top(colour), vivid = sp_vivid(colour);
     float dark = 1.0 - smoothstep(0.07, 0.17, most);
@@ -167,7 +176,11 @@ float3 sp_clothes(SpView w, float3 colour, bool cold, float sheen)
         c = lerp(c, sp_silk(w, colour), 0.30 * dyed * sheen);
     }
     c *= lerp(1.0, 1.55, wool) * lerp(1.0, cold ? float3(1.35, 1.35, 1.35) : float3(1.5, 1.22, 1.8), dyed) * lerp(1.0, 0.8, dark); // the lobby's light, read off the videos
-    c = sp_matte(w, c, 0.25 + 0.55 * dyed + 0.45 * dark);
+    float gloss = lerp(0.25 + 0.55 * dyed + 0.45 * dark, saturate(1.15 - rough), 0.45);
+    c = sp_matte(w, c, gloss);
+    float studio = lerp(0.7, sl_studio(reflect(-w.v, w.n)), SUNSPOT_LIGHT);
+    float3 metalCol = colour * (0.35 + 1.05 * studio * lerp(0.65, 1.05, 1.0 - rough));
+    c = lerp(c, metalCol, metal);
     c += dyed * sheen * 0.30 * sp_film(w) * sp_top(colour) * SUNSPOT_LIGHT;
     c += w.edge * lerp(0.55, 0.12, dark) * float3(0.92, 0.96, 1.0);
     return sp_saturate(c, cold);
@@ -184,7 +197,7 @@ void sp_outfit(uint2 px, float sceneD, float sheen)
     bool cold = sp_cold();
     SpTexel t = sp_texel(px);
     SpView w = sp_view(px, sceneD);
-    float3 c = sp_clothes(w, t.colour, cold, sheen);
+    float3 c = sp_clothes(w, t.colour, cold, sheen, t.metal, t.rough);
     if (cold)
     {
         c = lerp(c, sp_ice(w, t, 0.3, float3(0.09, 0.58, 1.0)), t.special);

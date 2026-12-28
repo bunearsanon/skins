@@ -11,7 +11,7 @@ void main(uint3 tid : SV_DispatchThreadID)
     }
     uint style = EnvState[19];
     float3 c = SavedAlbedo.Load(int3(tid.xy, 0)).rgb;
-    float3 stored = fn_to_stored(c);
+    float3 stored = sl_to_stored(c);
     float lips = smoothstep(0.10, 0.35, stored.b - stored.g), iris = smoothstep(0.05, 0.25, stored.g - max(stored.r, stored.b));
     float light = max(stored.r, max(stored.g, stored.b));
     float3 lip = float3(0.642, 0.093, 0.045), eye = float3(0.022, 0.339, 0.310);

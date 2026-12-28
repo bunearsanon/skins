@@ -26,7 +26,11 @@ struct NnView
 // The texel as it stands in the texture: the G-buffer holds it in linear light, the code of prepare.py is in stored values.
 float3 nn_texel(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(saturate(cm_base_color(px)));
+#else
     return sl_to_stored(saturate(SavedAlbedo.Load(int3(px, 0)).rgb));
+#endif
 }
 
 void nn_view(uint2 px, float sceneD, out NnView w)
@@ -70,21 +74,24 @@ float3 nn_calm(float3 paint)
     return max(lerp(lerp(luma.xxx, paint, FNN_SATURATION), luma * float3(0.985, 0.985, 1.09), white), 0.0);
 }
 
-// Out of the code: the paint in linear light and how much of each mark is on it.
-void nn_decode(float3 stored, out float3 paint, out float lamp, out float metal, out float leather)
+// Out of the code: the paint in linear light and how much of each mark is on it (metal/leather from GBuffer1.r/GBuffer2.rgb).
+void nn_decode(uint2 px, float3 stored, out float3 paint, out float lamp, out float metal, out float leather)
 {
     lamp = saturate((stored.b - 0.5 * (stored.r + stored.g) - 0.01) / 0.79);
     float3 s = saturate((stored - float3(0.20, 0.20, 1.0) * lamp) / max(1.0 - lamp, 0.15));
     s = lerp(s, min(s.r, s.g).xxx, smoothstep(0.03, 0.10, lamp)); // lamps sit on black and white only
     lamp *= smoothstep(0.07, 0.20, lamp); // the navy band of the cap is no lamp
     s.b = min(s.b, 1.25 * max(s.r, s.g));
-    float top = max(s.r, s.b);
-    metal = smoothstep(0.035, 0.09, s.g - top) * (1.0 - lamp);
-    s.g = min(s.g, top); // nothing of his is green, so whatever is came from the code
-    s.g *= 1.0 - 0.13 * metal * smoothstep(0.08, 0.25, s.r - s.b); // gold
+#ifdef CM_HAS_MATERIAL
+    metal = smoothstep(0.30, 0.65, cm_metalness(px)) * (1.0 - lamp);
     float dark = 1.0 - smoothstep(0.26, 0.36, max(s.r, s.g));
-    leather = smoothstep(0.012, 0.030, 0.5 * (s.r + s.b) - s.g) * dark * (1.0 - lamp) * (1.0 - metal);
-    s = lerp(s, dot(s, NN_LUMA) * float3(0.95, 1.0, 1.12), dark * (1.0 - metal)); // blacks: the mark for leather goes, they stand cool in the lobby
+    leather = smoothstep(0.60, 0.45, cm_roughness(px)) * dark * (1.0 - lamp) * (1.0 - metal);
+#else
+    metal = 0.0;
+    float dark = 1.0 - smoothstep(0.26, 0.36, max(s.r, s.g));
+    leather = 0.0;
+#endif
+    s = lerp(s, dot(s, NN_LUMA) * float3(0.95, 1.0, 1.12), dark * (1.0 - metal)); // blacks stand cool in the lobby
     paint = nn_calm(sl_to_linear(saturate(s)));
 }
 
@@ -136,7 +143,7 @@ void nn_body(uint2 px, float sceneD, float3 stored)
     float lamp;
     float metal;
     float leather;
-    nn_decode(stored, paint, lamp, metal, leather);
+    nn_decode(px, stored, paint, lamp, metal, leather);
     NnView w;
     nn_view(px, sceneD, w);
     float luma = dot(paint, NN_LUMA);

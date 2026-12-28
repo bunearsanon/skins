@@ -42,7 +42,20 @@ uint hw_style()
 
 float3 hw_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
+}
+
+float2 hw_pbr(uint2 px)
+{
+#ifdef CM_HAS_MATERIAL
+    return float2(smoothstep(0.30, 0.65, cm_metalness(px)), cm_roughness(px));
+#else
+    return float2(0.0, 0.7);
+#endif
 }
 
 float hw_top(float3 c)
@@ -127,8 +140,8 @@ float3 hw_skin(HwView w, float3 colour)
     return c;
 }
 
-// Everything but skin and goggles. `pink`: Bubblegum.
-float3 hw_clothes(HwView w, float3 stored, bool pink)
+// Everything but skin and goggles. `pink`: Bubblegum. `pbr`: (metalness, roughness) from GBuffer1/2.
+float3 hw_clothes(HwView w, float3 stored, bool pink, float2 pbr)
 {
     float most = hw_top(stored);
     float special = smoothstep(HW_PLAIN + 0.01, HW_METAL - 0.01, most);
@@ -145,9 +158,10 @@ float3 hw_clothes(HwView w, float3 stored, bool pink)
     // Highwire's cloth is nearly black; what is bright on her, hair above all, is not cloth
     float share = pink ? HIGHWIRE_CLOTH_PINK : lerp(HIGHWIRE_CLOTH, HIGHWIRE_CLOTH_PINK, smoothstep(0.18, 0.42, hw_top(colour)));
     float3 cloth = hw_matte(w, colour * share * lerp(1.0, min(fuzz + 0.35, 1.3), 0.6));
-    cloth += 0.012 * w.studio + 0.03 * w.shine;
+    float gloss = lerp(0.5, 1.25, 1.0 - pbr.y);
+    cloth += gloss * (0.012 * w.studio + 0.03 * w.shine);
     float bright = level * level;
-    float3 steel = hw_metal(w, (float3)(0.10 + 0.80 * bright), 0.55);
+    float3 steel = hw_metal(w, lerp((float3)(0.10 + 0.80 * bright), colour * 1.15, saturate(pbr.x - special)), lerp(0.45, 0.80, 1.0 - pbr.y));
     float3 lacquer = 0.0;
     if (pink)
     {
@@ -159,9 +173,9 @@ float3 hw_clothes(HwView w, float3 stored, bool pink)
     {
         lacquer = hw_matte(w, float3(0.030, 0.030, 0.033) * (0.35 + 1.1 * level)) + 0.030 * w.studio + 0.10 * w.shine;
     }
-    float3 c = lerp(cloth, steel, special * (1.0 - plate));
+    float3 c = lerp(cloth, steel, max(special * (1.0 - plate), pbr.x * (1.0 - plate)));
     c = lerp(c, lacquer, plate);
-    return c + w.edge * lerp(0.15, 0.40, special) * float3(0.92, 0.96, 1.0);
+    return c + w.edge * lerp(0.15, 0.40, max(special, pbr.x)) * float3(0.92, 0.96, 1.0);
 }
 
 // ---- Super Levels -------------------------------------------------------------------------------------------------

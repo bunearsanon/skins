@@ -11,7 +11,11 @@ void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 // The colour as the texture stores it. SavedAlbedo is linear light already; the codes and thresholds below are in stored values.
 float3 fu_texel(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(saturate(cm_base_color(px)));
+#else
     return sl_to_stored(saturate(SavedAlbedo.Load(int3(px, 0)).rgb));
+#endif
 }
 
 float fu_highlight(float nh, float size)
@@ -29,10 +33,12 @@ void fu_draw(uint2 px, float sceneD, float3 stored, float hair, float head)
     float soft = saturate(dot(n, key) * 0.6 + 0.4);
 
     float glow = head * smoothstep(0.05, 0.13, stored.b - stored.g);
-    float metal = (1.0 - head) * smoothstep(0.035, 0.09, stored.g - max(stored.r, stored.b));
-    metal = max(metal, head * smoothstep(0.035, 0.09, stored.g - max(stored.r, stored.b)));
-    // Nothing of hers is green, so whatever is came from the code, also half way to a dark seam.
-    float3 paint = sl_to_linear(float3(stored.r, min(stored.g, max(stored.r, stored.b)), stored.b));
+#ifdef CM_HAS_MATERIAL
+    float metal = smoothstep(0.30, 0.65, cm_metalness(px));
+#else
+    float metal = 0.0;
+#endif
+    float3 paint = sl_to_linear(stored);
     float luma = dot(paint, float3(0.2126, 0.7152, 0.0722));
     paint = max(lerp(luma.xxx, paint, FNUZI_SATURATION * (1.0 - metal)), 0.0);
 

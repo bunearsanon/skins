@@ -28,7 +28,11 @@ float sc_power(float x, float e)
 // Read this before `sc_view`: fetched after the camera is solved, Proton's D3DCompile returned black (seen on Sugar).
 float3 sc_texel(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return cm_base_color(px);
+#else
     return SavedAlbedo.Load(int3(px, 0)).rgb;
+#endif
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------

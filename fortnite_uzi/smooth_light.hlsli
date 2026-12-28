@@ -97,6 +97,8 @@ groupshared float4 gs_box[64];  // left, top, right, bottom of the figure, 0..1
 // is the camera's. The first thread group finds the figure on 64x64 points of the picture, then fits the rotation over
 // 64x64 points of the box around it (Davenport's q-method). Without the box a small or distant figure has too few points.
 // `word` is free for the pack: kept in EnvState[19], where its other pieces can read it.
+// SL_OWN_POINTS counts only the material that solves. For avatars with another material whose shapes fold parts over: their
+// normals stay those of the unfolded mesh, and from about 15 % of such points on nothing is solved any more.
 void sl_solve_camera(uint2 group, uint thread, uint word)
 {
     bool first = group.x == 0u && group.y == 0u;
@@ -135,6 +137,12 @@ void sl_solve_camera(uint2 group, uint thread, uint word)
             uint pid = ProfileMask.Load(int3(px, 0));
             float4 stored = SavedNormal.Load(int3(px, 0));
             float d;
+#ifdef SL_OWN_POINTS
+            if (pid != TargetProfileId)
+            {
+                continue;
+            }
+#endif
             if (pid == 0u || stored.a < 0.5 || !cm_is_unoccluded(px, d))
             {
                 continue;

@@ -12,7 +12,8 @@ void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 #endif
 
 // ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Values are sRGB-coded. Meow Skulls and Cloud Nine: colours; metal is stored as violet (red = blue = 0.35 + 0.65 * grey, no green).
+// Meow Skulls and Cloud Nine use clean sRGB diffuse textures plus real linear UNORM material maps (`*_mat_dtex.txt`:
+// R=metalness, G=roughness, B=cavity), read via `cm_metalness(px)` / `cm_roughness(px)` from GBuffer1.r + GBuffer2.rgb.
 // Super Levels, by layer of the material:
 //   first     red FIRST..1: triangle wires; green 0.1..0.7: mean of the drifting colours over FIELD; blue 0.1..0.7: relief / 1.4
 //   second    blue 0.55..1: brightness of the plain texture; green 0..0.3 wires; red 0..0.3 drifting colours
@@ -29,7 +30,11 @@ uint ms_style()
 
 float3 ms_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
 }
 
 float ms_power(float x, float e)
@@ -112,15 +117,19 @@ float3 ms_fur(MsView w, float3 colour)
     return ms_bright((c + w.edge * 0.30 * lerp(1.0, colour, 0.4)) * MS_EXPOSURE);
 }
 
-float3 ms_cloth(MsView w, float3 stored, float fuzz)
+float3 ms_cloth(uint2 px, MsView w, float3 stored, float fuzz)
 {
-    float violet = min(stored.r, stored.b) - stored.g;
-    float metal = smoothstep(0.10, 0.28, violet);
-    float3 grey = sl_to_linear(saturate(((stored.r + stored.b) * 0.5 - 0.35) / 0.65).xxx);
-    float3 colour = lerp(sl_to_linear(stored), grey, saturate(metal * 3.0));
+    float3 colour = sl_to_linear(stored);
+#ifdef CM_HAS_MATERIAL
+    float metal = smoothstep(0.30, 0.65, cm_metalness(px));
+    float mirror = lerp(0.45, 0.85, 1.0 - cm_roughness(px));
+#else
+    float metal = 0.0;
+    float mirror = 0.65;
+#endif
     float3 soft = ms_fuzz(w, colour, 3.0, 0.4 * fuzz, 0.95);
     float3 cloth = ms_matte(w, soft) + float3(0.012, 0.013, 0.020) * ((0.3 + w.studio) * MEOW_LIGHT) + w.edge * 0.18;
-    float3 steel = ms_metal(w, grey, 0.65) * 1.25 + w.edge * 0.45;
+    float3 steel = ms_metal(w, colour, mirror) * 1.25 + w.edge * 0.45;
     return ms_bright(lerp(cloth, steel, metal) * MS_EXPOSURE);
 }
 

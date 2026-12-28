@@ -13,13 +13,9 @@ void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 #endif
 
 // ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Plain pieces. Green up to PLAIN: a colour, stored as PLAIN * srgb ^ CURVE, which leaves the dark ones enough steps.
-// Green from METAL to 1: metal, and how bright it is painted. Red is the same; blue is the same on silver and GOLD_BLUE on gold.
-static const float CG_PLAIN = 0.72;
-static const float CG_CURVE = 0.70;
-static const float CG_METAL = 0.82;
-static const float CG_GOLD_BLUE = 0.25;
-// Moving squares. Red up to TILE: the square's place in the noise, above it the lines between them. Green: brightness of the
+// Plain pieces use clean sRGB diffuse textures + real linear UNORM material maps (`material_dtex.txt` / `*_mat_dtex.txt`:
+// R=metalness, G=roughness, B=cavity), read via `cm_base_color` / `cm_metalness` / `cm_roughness`.
+// Moving squares (`glow_on`). Red up to TILE: the square's place in the noise, above it the lines between them. Green: brightness of the
 // colour underneath; with the strength it names the colour (CG_BASE). Blue up to MASK: how strong the squares are; 1: a grey patch without any.
 static const float CG_TILE = 0.72;
 static const float CG_MASK = 0.75;
@@ -29,20 +25,33 @@ float cg_power(float x, float e)
     return pow(max(x, 1e-4), e);
 }
 
+struct CgTexel
+{
+    float3 colour; // linear base color
+    float metal;
+    float rough;
+};
+
 // Read this first, before the camera is solved: fetched after it, Proton's D3DCompile can return black.
-float3 cg_texel(uint2 px)
+CgTexel cg_texel(uint2 px)
+{
+    CgTexel t;
+#ifdef CM_HAS_MATERIAL
+    t.colour = cm_base_color(px);
+    t.metal = smoothstep(0.35, 0.65, cm_metalness(px));
+    t.rough = cm_roughness(px);
+#else
+    t.colour = SavedAlbedo.Load(int3(px, 0)).rgb;
+    t.metal = 0.0;
+    t.rough = 0.7;
+#endif
+    return t;
+}
+
+// Raw stored data texel for `glow_on` (moving squares).
+float3 cg_texel_data(uint2 px)
 {
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
-}
-
-float cg_special(float3 stored)
-{
-    return smoothstep(0.76, 0.80, stored.g);
-}
-
-float3 cg_colour(float3 stored)
-{
-    return sl_to_linear(pow(max(saturate(stored / CG_PLAIN), 1e-4), 1.0 / CG_CURVE));
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
@@ -102,13 +111,15 @@ float3 cg_finish(CgView w, float3 c, float3 colour, float gloss)
     return c + w.edge * lerp(0.08, 0.70, smoothstep(0.02, 0.35, top)) * float3(0.93, 0.97, 1.0);
 }
 
-float3 cg_metal(CgView w, float3 stored)
+float3 cg_metal(CgView w, CgTexel t)
 {
-    float level = lerp(0.12, 0.80, saturate((stored.g - CG_METAL) / (1.0 - CG_METAL)));
-    float gold = 1.0 - smoothstep(0.40, 0.70, stored.b);
+    float top = max(t.colour.r, max(t.colour.g, t.colour.b));
+    float level = lerp(0.12, 0.80, saturate((top - 0.12) / 0.68));
+    float gold = smoothstep(0.10, 0.35, (t.colour.r - t.colour.b) / max(t.colour.r, 1e-3));
     float studio = lerp(0.7, sl_studio(reflect(-w.v, w.n)), CATRIN_LIGHT);
     float3 tint = lerp(float3(0.97, 0.99, 1.03), float3(1.0, 0.74, 0.08), gold);
-    return level * tint * (0.30 + 1.10 * studio) + 0.5 * w.edge * tint;
+    float gloss = lerp(0.65, 1.05, 1.0 - t.rough);
+    return level * tint * (0.30 + 1.10 * studio * gloss) + 0.5 * w.edge * tint;
 }
 
 float3 cg_deep(float3 colour)
@@ -118,11 +129,11 @@ float3 cg_deep(float3 colour)
     return min(1.12 * pow(colour, CATRIN_CONTRAST) + 0.004, 0.95);
 }
 
-float3 cg_all(CgView w, float3 stored, float gloss, float fuzz, float locks)
+float3 cg_all(CgView w, CgTexel t, float gloss, float fuzz, float locks)
 {
-    float3 colour = cg_deep(cg_colour(stored));
+    float3 colour = cg_deep(t.colour);
     float3 c = cg_finish(w, cg_soft(w, colour, fuzz, locks), colour, gloss);
-    return lerp(c, cg_metal(w, stored), cg_special(stored));
+    return lerp(c, cg_metal(w, t), t.metal);
 }
 
 // ---- moving squares: MF_BoldTouchCharacterGrid --------------------------------------------------------------------

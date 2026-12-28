@@ -7,17 +7,12 @@
 #include "kimiko_settings.hlsli"
 
 // ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Green up to PLAIN: a colour, stored as PLAIN * srgb ^ CURVE, which leaves the dark ones enough steps.
-// Green from METAL to 1: gold, and how bright it is painted. Red is the same, blue is GOLD_BLUE.
-// Dark with SUIT more blue than its colour has: the black suit, which has the ramp over the view angle. Twice SUIT: the black
-// parts of the boots, which have the ramp and a film.
-static const float KM_PLAIN = 0.72;
+// Head/tails/body use uncompressed sRGB diffuse + real linear UNORM material maps (`material_dtex.txt` / `*_mat_dtex.txt`:
+// R=metalness, G=roughness, B=cavity), read via `cm_base_color` / `cm_metalness` / `cm_roughness`.
+// Dark suit/boot pixels preserve a blue-channel SUIT offset: +SUIT for black suit ramp, +2*SUIT for boot ramp+film.
+// Hair: red = srgb ^ CURVE of the red, green = HAIR_HUE * how pink it is, blue = strength of the purple film; gold is in `hair_mat_dtex.txt`.
 static const float KM_CURVE = 0.70;
-static const float KM_METAL = 0.82;
-static const float KM_GOLD_BLUE = 0.25;
 static const float KM_SUIT = 0.18;
-// Hair: red = srgb ^ CURVE of the red, green = HAIR_HUE * how pink it is, blue = strength of the film. Gold: green 0.9, red =
-// how bright.
 static const float KM_HAIR_HUE = 0.25;
 
 float km_power(float x, float e)
@@ -25,10 +20,27 @@ float km_power(float x, float e)
     return pow(max(x, 1e-4), e);
 }
 
-// Read this first, before the camera is solved: fetched after it, Proton's D3DCompile can return black.
-float3 km_texel(uint2 px)
+struct KmTexel
 {
-    return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+    float3 stored;
+    float metal;
+    float rough;
+};
+
+// Read this first, before the camera is solved: fetched after it, Proton's D3DCompile can return black.
+KmTexel km_texel(uint2 px)
+{
+    KmTexel t;
+#ifdef CM_HAS_MATERIAL
+    t.stored = sl_to_stored(cm_base_color(px));
+    t.metal = smoothstep(0.35, 0.65, cm_metalness(px));
+    t.rough = cm_roughness(px);
+#else
+    t.stored = sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+    t.metal = 0.0;
+    t.rough = 0.7;
+#endif
+    return t;
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
@@ -98,11 +110,12 @@ float km_ramp(KmView w)
     return lerp(RAMP[i], RAMP[i + 1u], x - float(i));
 }
 
-float3 km_gold(KmView w, float level)
+float3 km_gold(KmView w, float level, float rough)
 {
     float studio = lerp(0.7, sl_studio(reflect(-w.v, w.n)), KIMIKO_LIGHT);
     float3 tint = float3(1.0, 0.54, 0.11);
-    return lerp(0.10, 0.66, level) * tint * (0.28 + 0.95 * studio) + 0.6 * w.edge * tint;
+    float gloss = lerp(0.70, 1.05, 1.0 - rough);
+    return lerp(0.10, 0.66, level) * tint * (0.28 + 0.95 * studio * gloss) + 0.6 * w.edge * tint;
 }
 
 // Fuzz of the cloth layer: 1 + 10 * 0.2 * its texture (0.5 on average) * (1 - nv) ^ `power`.
@@ -112,16 +125,15 @@ float3 km_fuzz(KmView w, float3 colour, float amount, float power)
 }
 
 // Everything but the hair. `fuzz` 1 on fur; `boots` 1 where the light parts have a third of the ramp.
-float3 km_all(KmView w, float3 stored, float gloss, float fuzz, float boots)
+float3 km_all(KmView w, KmTexel t, float gloss, float fuzz, float boots)
 {
-    // Texels between gold and dark cloth would read as bright yellow paint: as much red as green, much less blue. They are gold.
-    float between = smoothstep(0.07, 0.14, stored.g - stored.b) * (1.0 - smoothstep(0.03, 0.06, abs(stored.r - stored.g)));
-    float metal = max(smoothstep(0.76, 0.80, stored.g), between * smoothstep(0.40, 0.50, stored.g));
+    float3 stored = t.stored;
     float bluer = stored.b - max(stored.r, stored.g);
-    float dark = smoothstep(0.07, 0.14, bluer);
-    float film = smoothstep(0.24, 0.31, bluer);
+    float dark = smoothstep(0.07, 0.14, bluer) * (1.0 - t.metal);
+    float film = smoothstep(0.24, 0.31, bluer) * (1.0 - t.metal);
     stored.b = lerp(stored.b, max(stored.r, stored.g), dark);
-    float3 colour = km_deep(sl_to_linear(pow(max(saturate(stored / KM_PLAIN), 1e-4), 1.0 / KM_CURVE)), 0.0);
+    float3 linearCol = sl_to_linear(stored);
+    float3 colour = km_deep(linearCol, 0.0);
 
     colour *= lerp(float3(1.0, 1.0, 1.0), float3(0.92, 0.82, 1.15), dark); // as measured in the recording
     float light = smoothstep(0.30, 0.50, colour.g) * boots;
@@ -133,7 +145,8 @@ float3 km_all(KmView w, float3 stored, float gloss, float fuzz, float boots)
     c += dark * float3(0.75, 0.80, 1.25) * (0.006 * pow(w.nh, 6.0) + 0.05 * pow(w.nh, 48.0)) * KIMIKO_LIGHT;
     // Rays_Gradient on the boots: steel blue, strongest at the edge
     c += film * KIMIKO_FILM * 0.6 * 0.69 * float3(0.11, 0.14, 0.26) * km_power(f, 0.8);
-    return lerp(c, km_gold(w, saturate((stored.g - KM_METAL) / (1.0 - KM_METAL))), metal);
+    float goldLevel = saturate((max(linearCol.r, max(linearCol.g, linearCol.b)) - 0.12) / 0.68);
+    return lerp(c, km_gold(w, goldLevel, t.rough), t.metal);
 }
 
 // Dark_Witch_Gradient_Purple, linear red and blue (it has no green)
@@ -148,9 +161,9 @@ float3 km_violet(float x)
     return float3(c.x, 0.0, c.y);
 }
 
-float3 km_hair(KmView w, float3 stored)
+float3 km_hair(KmView w, KmTexel t)
 {
-    float metal = smoothstep(0.40, 0.60, stored.g);
+    float3 stored = t.stored;
     float red = pow(max(stored.r, 1e-4), 1.0 / KM_CURVE);
     float green = red * (0.20 + 0.25 * saturate(stored.g / KM_HAIR_HUE));
     float3 colour = km_deep(sl_to_linear(float3(red, green, 1.121 * green + 0.039 * red)), 1.0);
@@ -164,7 +177,7 @@ float3 km_hair(KmView w, float3 stored)
     // Broad shine of the strands, in their own colour
     c += KIMIKO_LIGHT * pow(w.nh, 9.0) * (0.35 * colour * red + 0.05 * float3(1.0, 0.75, 0.85) * red);
     c = km_finish(w, c, colour, 0.8);
-    return lerp(c, km_gold(w, stored.r), metal);
+    return lerp(c, km_gold(w, stored.r, t.rough), t.metal);
 }
 
 void km_write(uint2 px, float3 color)

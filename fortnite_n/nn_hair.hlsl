@@ -14,7 +14,7 @@ void main(uint3 tid : SV_DispatchThreadID)
     float lamp;
     float metal;
     float leather;
-    nn_decode(stored, paint, lamp, metal, leather);
+    nn_decode(tid.xy, stored, paint, lamp, metal, leather);
     NnView w;
     nn_view(tid.xy, sceneD, w);
     float luma = dot(paint, NN_LUMA);

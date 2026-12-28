@@ -7,13 +7,8 @@
 #include "wolfie_settings.hlsli"
 
 // ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Green up to PLAIN: a colour, stored as PLAIN * srgb ^ CURVE, which leaves the dark ones enough steps.
-// Green from METAL to 1: metal, and how bright it is painted. Red is the same; blue is the same on silver and GOLD_BLUE on gold.
-// So a texel between metal and leather reads as grey or yellow, not as some other paint.
-static const float WF_PLAIN = 0.72;
-static const float WF_CURVE = 0.70;
-static const float WF_METAL = 0.82;
-static const float WF_GOLD_BLUE = 0.25;
+// Clean sRGB diffuse textures + real linear UNORM material maps (`material_dtex.txt` / `*_mat_dtex.txt`:
+// R=metalness, G=roughness, B=cavity), read via `cm_base_color` / `cm_metalness` / `cm_roughness`.
 // How much of the colour a full metal value takes away from fur and hair; prepare.py paints it in.
 static const float WF_DULL = 0.55;
 
@@ -22,20 +17,27 @@ float wf_power(float x, float e)
     return pow(max(x, 1e-4), e);
 }
 
+struct WfTexel
+{
+    float3 colour; // linear base color
+    float metal;
+    float rough;
+};
+
 // Read this first, before the camera is solved: fetched after it, Proton's D3DCompile can return black.
-float3 wf_texel(uint2 px)
+WfTexel wf_texel(uint2 px)
 {
-    return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
-}
-
-float wf_special(float3 stored)
-{
-    return smoothstep(0.76, 0.80, stored.g);
-}
-
-float3 wf_colour(float3 stored)
-{
-    return sl_to_linear(pow(max(saturate(stored / WF_PLAIN), 1e-4), 1.0 / WF_CURVE));
+    WfTexel t;
+#ifdef CM_HAS_MATERIAL
+    t.colour = cm_base_color(px);
+    t.metal = smoothstep(0.35, 0.65, cm_metalness(px));
+    t.rough = cm_roughness(px);
+#else
+    t.colour = SavedAlbedo.Load(int3(px, 0)).rgb;
+    t.metal = 0.0;
+    t.rough = 0.7;
+#endif
+    return t;
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
@@ -113,13 +115,15 @@ float wf_ramp(WfView w)
     return lerp(RAMP[i], RAMP[i + 1u], x - float(i));
 }
 
-float3 wf_metal(WfView w, float3 stored)
+float3 wf_metal(WfView w, WfTexel t)
 {
-    float level = lerp(0.12, 0.80, saturate((stored.g - WF_METAL) / (1.0 - WF_METAL)));
-    float gold = 1.0 - smoothstep(0.40, 0.70, stored.b);
+    float top = max(t.colour.r, max(t.colour.g, t.colour.b));
+    float level = lerp(0.12, 0.80, saturate((top - 0.12) / 0.68));
+    float gold = smoothstep(0.10, 0.35, (t.colour.r - t.colour.b) / max(t.colour.r, 1e-3));
     float studio = lerp(0.7, sl_studio(reflect(-w.v, w.n)), WOLFIE_LIGHT);
     float3 tint = lerp(float3(0.97, 0.99, 1.03), float3(1.0, 0.68, 0.20), gold);
-    return level * tint * lerp(0.35, 1.0, wf_ramp(w)) * (0.40 + 1.25 * studio) + 0.6 * w.edge * tint;
+    float gloss = lerp(0.65, 1.05, 1.0 - t.rough);
+    return level * tint * lerp(0.35, 1.0, wf_ramp(w)) * (0.40 + 1.25 * studio * gloss) + 0.6 * w.edge * tint;
 }
 
 // Black leather, specular 0.72 and roughness 0.47. At half strength: the black sock and the nose are as dark and shine along.
@@ -130,11 +134,11 @@ float3 wf_leather(WfView w, float3 colour)
 }
 
 // Everything but the lenses. `fuzz` 1, on hair 0.5.
-float3 wf_all(WfView w, float3 stored, float gloss, float fuzz)
+float3 wf_all(WfView w, WfTexel t, float gloss, float fuzz)
 {
-    float3 colour = min(1.18 * pow(max(wf_colour(stored), 1e-5), WOLFIE_CONTRAST), 0.9);
+    float3 colour = min(1.18 * pow(max(t.colour, 1e-5), WOLFIE_CONTRAST), 0.9);
     float3 c = wf_finish(w, wf_soft(w, colour, fuzz * wf_fuzz(colour)), colour, gloss) + wf_leather(w, colour);
-    return lerp(c, wf_metal(w, stored), wf_special(stored));
+    return lerp(c, wf_metal(w, t), t.metal);
 }
 
 // T_ThornedEden_Body_ThinFilm_color, linear

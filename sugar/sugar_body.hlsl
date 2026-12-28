@@ -13,5 +13,5 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
     }
     float3 texel = sg_texel(tid.xy);
     SgView w = sg_view(tid.xy, sceneD);
-    sg_write(tid.xy, sg_clothes(texel, w));
+    sg_write(tid.xy, sg_clothes(tid.xy, texel, w));
 }

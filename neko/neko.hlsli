@@ -1,7 +1,7 @@
 // Fortnite's F_MED_HoodieBlast_Meow ("N.E.K.O") for VODKA's custom materials (cs_5_1, `replace_uber`), in six styles.
 // Included by neko_{body,hood,hair,head}.hlsl. The style is the profile's `rim_power` in shader.toml, 1 to 6, so all
 // styles share four shaders and one mesh. The head has one texture for all; the body tells it the style (EnvState[19]).
-#include "fortnite_light.hlsli"
+#include "smooth_light.hlsli"
 #include "neko_settings.hlsli"
 #include "neko_film.hlsli" // NK_FILM[32], 0xRRGGBB as stored: written by prepare.py from Fortnite's texture, so not in git
 
@@ -37,7 +37,11 @@ uint nk_style()
 
 float3 nk_stored(uint2 px)
 {
-    return fn_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
+    return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
 }
 
 struct NkSurface
@@ -50,17 +54,13 @@ NkSurface nk_surface(uint style, float3 stored, float top)
 {
     float v = max(max(stored.r, stored.g), max(stored.b, 1e-4));
     NkSurface s;
-    s.colour = fn_to_linear(stored / v * saturate(v / (style == GALAXY ? NK_DIM : NK_PLAIN)));
+    s.colour = sl_to_linear(stored / v * saturate(v / (style == GALAXY ? NK_DIM : NK_PLAIN)));
     s.glow = saturate((v - NK_PLAIN - 0.012) / (top - NK_PLAIN - 0.024));
     return s;
 }
 
 // ---- light --------------------------------------------------------------------------------------------------------
-// View space: +X right, +Y up, +Z towards the camera. Directions and strengths follow recordings of the lobby.
-
-static const float3 NK_KEY = float3(-0.42, 0.62, 0.66);
-static const float3 NK_BACK_RIGHT = float3(0.86, 0.25, -0.45);
-static const float3 NK_BACK_LEFT = float3(-0.90, 0.10, -0.42);
+// The lights are those of smooth_light.hlsli: they follow recordings of the lobby.
 
 struct NkView
 {
@@ -71,12 +71,12 @@ struct NkView
 NkView nk_view(uint2 px, float sceneD)
 {
     NkView w;
-    w.n = normalize(fn_view_normal(px, sceneD));
+    w.n = normalize(sl_view_normal(px, sceneD));
     w.v = cm_view_dir(px, sceneD);
     w.nv = saturate(dot(w.n, w.v));
-    w.key = dot(w.n, normalize(NK_KEY));
-    w.outline = fn_outline(px, sceneD, w.n);
-    w.back = smoothstep(0.30, 0.60, dot(w.n, normalize(NK_BACK_RIGHT))) + 0.55 * smoothstep(0.40, 0.70, dot(w.n, normalize(NK_BACK_LEFT)));
+    w.key = dot(w.n, normalize(SL_KEY));
+    w.outline = sl_outline(px, sceneD, w.n);
+    w.back = sl_back_light(w.n);
     return w;
 }
 
@@ -93,27 +93,15 @@ float3 nk_matte(NkView w, float3 colour, float fuzz, float gloss, float3 shadow)
     float3 c = colour * lerp(shadow, 1.08, light);
     float edge = pow(1.0 - w.nv, 3.0);
     c += fuzz * edge * (0.35 + 0.65 * light) * (0.25 + colour);
-    float nh = saturate(dot(w.n, normalize(normalize(NK_KEY) + w.v)));
+    float nh = saturate(dot(w.n, normalize(normalize(SL_KEY) + w.v)));
     c += NEKO_LIGHT * gloss * (0.05 * pow(nh, 14.0) + 0.30 * smoothstep(0.3, 0.95, pow(nh, 60.0)));
     return lerp(colour, c, NEKO_LIGHT);
 }
 
-// Brightness of the studio a mirror would show: a big soft light upper left, strips right and low left, dark between.
-float nk_studio(float3 r)
-{
-    float s = 0.05 + 0.16 * smoothstep(-0.5, 0.9, r.y);
-    s += 1.35 * smoothstep(0.62, 0.92, dot(r, normalize(float3(-0.48, 0.52, 0.70))));
-    s += 0.80 * smoothstep(0.70, 0.93, dot(r, normalize(float3(0.82, 0.12, 0.45))));
-    s += 0.45 * smoothstep(0.72, 0.95, dot(r, normalize(float3(-0.62, -0.55, 0.55))));
-    s += 0.30 * smoothstep(0.75, 0.97, dot(r, normalize(float3(0.20, -0.70, 0.68))));
-    return s;
-}
-
-
 float3 nk_film_texel(uint i)
 {
     uint c = NK_FILM[i & 31u];
-    return fn_to_linear(float3(uint3(c >> 16u, c >> 8u, c) & 255u) / 255.0);
+    return sl_to_linear(float3(uint3(c >> 16u, c >> 8u, c) & 255u) / 255.0);
 }
 
 float3 nk_film(float t)
@@ -130,7 +118,7 @@ float3 nk_rainbow(float t)
 
 float3 nk_metal(NkView w, float3 colour, float rough)
 {
-    float s = lerp(nk_studio(reflect(-w.v, w.n)), 0.35 + 0.50 * saturate(w.key), rough);
+    float s = lerp(sl_studio(reflect(-w.v, w.n)), 0.35 + 0.50 * saturate(w.key), rough);
     float3 c = colour * (0.07 + 0.95 * s) + lerp(colour, 1.0, 0.45) * (1.7 * pow(saturate(s - 0.62), 1.4));
     return lerp(colour, c, NEKO_LIGHT);
 }
@@ -138,11 +126,18 @@ float3 nk_metal(NkView w, float3 colour, float rough)
 // ---- styles -------------------------------------------------------------------------------------------------------
 
 // Colour of a lit surface without its glow. `hair`: braids keep their hair colour in every style.
-float3 nk_shade(uint style, NkView w, float3 colour, bool hair)
+float3 nk_shade(uint2 px, uint style, NkView w, float3 colour, bool hair)
 {
     float most = max(colour.r, max(colour.g, colour.b)), least = min(colour.r, min(colour.g, colour.b));
     float vivid = saturate((most - least) / max(most, 1e-3));
     float3 white = nk_rim(w) * float3(0.95, 0.97, 1.0);
+#ifdef CM_HAS_MATERIAL
+    float pbrMetal = smoothstep(0.30, 0.65, cm_metalness(px));
+    float pbrRough = cm_roughness(px);
+#else
+    float pbrMetal = 0.0;
+    float pbrRough = 0.7;
+#endif
     if (hair && style >= GOLD)
     {
         return nk_matte(w, colour, 0.25, 0.8, float3(0.45, 0.42, 0.55)) + white;
@@ -150,10 +145,16 @@ float3 nk_shade(uint style, NkView w, float3 colour, bool hair)
     if (style == GOLD)
     {
         // Everything but the carbon cloth is metal; the cloth has a clear coat.
+#ifdef CM_HAS_MATERIAL
+        float metal = pbrMetal;
+        float rough = clamp(pbrRough, 0.06, 0.45);
+#else
         float metal = smoothstep(0.012, 0.04, most);
-        float s = nk_studio(reflect(-w.v, w.n));
+        float rough = 0.10;
+#endif
+        float s = sl_studio(reflect(-w.v, w.n));
         float3 coat = colour * float3(0.42, 0.52, 0.95) * (0.6 + 1.6 * s) + 0.10 * pow(saturate(s - 0.35), 2.0) + 0.05 * pow(1.0 - w.nv, 3.0) * float3(0.6, 0.8, 1.0);
-        float3 gold = nk_metal(w, colour * lerp(1.0, float3(0.76, 0.60, 0.46), saturate(vivid * 2.0)), 0.10);
+        float3 gold = nk_metal(w, colour * lerp(1.0, float3(0.76, 0.60, 0.46), saturate(vivid * 2.0)), rough);
         return lerp(lerp(colour, coat, NEKO_LIGHT), gold, metal) + white * 0.8;
     }
     if (style == HOLO)
@@ -180,7 +181,7 @@ float3 nk_shade(uint style, NkView w, float3 colour, bool hair)
         rough = lerp(lerp(rough, 0.55, cloth), silkRough, foil); // 0.28 on normals scattered by flakes
         metal = lerp(lerp(metal, 0.89, cloth), saturate(1.2 - 1.2 * f), foil);
         base = saturate(base);
-        float studio = nk_studio(reflect(-w.v, w.n));
+        float studio = sl_studio(reflect(-w.v, w.n));
         float mirror = lerp(studio * studio * 0.75 + 0.25 * studio, 0.10 + 0.62 * smoothstep(-0.25, 1.0, w.key) + 0.18 * studio, saturate(1.8 * rough - 0.30));
         float soft = 0.22 + 0.70 * smoothstep(-0.55, 0.75, w.key);
         float3 c = base * (1.0 - metal) * soft + lerp(0.06, base, metal) * (0.05 + 1.55 * mirror);
@@ -193,7 +194,7 @@ float3 nk_shade(uint style, NkView w, float3 colour, bool hair)
         float gem = smoothstep(0.25, 0.6, vivid);
         float3 pearl = nk_matte(w, colour * float3(0.64, 0.69, 0.84), 0.30, 1.2, float3(0.36, 0.46, 0.72)) + 0.10 * (nk_rainbow(w.nv + 0.4 * w.n.y) - 0.5);
         pearl = lerp(pearl, nk_metal(w, colour * float3(0.60, 0.70, 0.90), 0.15), 0.5);
-        float s = nk_studio(reflect(-w.v, w.n));
+        float s = sl_studio(reflect(-w.v, w.n));
         float3 ice = colour * float3(0.3, 0.68, 1.10) * (0.38 + 0.80 * s) + 0.9 * pow(saturate(s - 0.65), 1.4) + pow(1.0 - w.nv, 3.0) * float3(0.35, 0.75, 0.85);
         return lerp(pearl, lerp(colour, ice, NEKO_LIGHT), gem) + white;
     }
@@ -207,12 +208,14 @@ float3 nk_shade(uint style, NkView w, float3 colour, bool hair)
     float bright = smoothstep(0.02, 0.12, most);
     float3 shadow = style == ROAR ? float3(0.50, 0.42, 0.45) : float3(0.44, 0.50, 0.68);
     colour *= style == ROAR ? lerp(0.55, 0.88, smoothstep(0.2, 0.6, vivid)) : 1.0;
-    return nk_matte(w, colour, 0.45 * bright, 0.12, shadow) + white * lerp(0.7, 0.85, bright);
+    float3 cloth = nk_matte(w, colour, 0.45 * bright, lerp(0.12, 0.55, 1.0 - pbrRough), shadow);
+    float3 steel = nk_metal(w, colour, clamp(pbrRough, 0.10, 0.55));
+    return lerp(cloth, steel, pbrMetal) + white * lerp(0.7, 0.85, bright);
 }
 
-float3 nk_lit(uint style, NkView w, NkSurface s, bool hair)
+float3 nk_lit(uint2 px, uint style, NkView w, NkSurface s, bool hair)
 {
-    float3 c = nk_shade(style, w, s.colour, hair);
+    float3 c = nk_shade(px, style, w, s.colour, hair);
     // The LEDs breathe a little.
     float pulse = 1.0 + 0.08 * sin(2.2 * cm_time());
     float3 light = s.colour * (0.72 + 0.35 * s.glow) + 0.08 * s.glow;
@@ -251,7 +254,7 @@ float3 nk_nebula(float2 uv)
     uint2 i = uint2(at);
     float3 a = lerp(nk_picture(i & 255u).rgb, nk_picture((i + uint2(1u, 0u)) & 255u).rgb, f.x);
     float3 b = lerp(nk_picture((i + uint2(0u, 1u)) & 255u).rgb, nk_picture((i + 1u) & 255u).rgb, f.x);
-    return fn_to_linear(lerp(a, b, f.y));
+    return sl_to_linear(lerp(a, b, f.y));
 }
 
 float nk_sheet(uint2 corner, float2 uv)
@@ -328,7 +331,7 @@ float3 nk_screen(uint style, NkView w, uint2 px, float sceneD, float3 stored)
 {
     float time = cm_time();
     float distance = cm_linearize_depth(sceneD);
-    float cm = fn_pixels_per_cm(distance);
+    float cm = sl_pixels_per_cm(distance);
     // Height in cm along her up direction: stripes stay level when the camera does not.
     float2 at = (float2(px) - 0.5 * float2(RenderWidth, RenderHeight)) / cm;
     // Every few seconds the picture jumps sideways in bands for a moment.
@@ -379,7 +382,7 @@ float3 nk_screen(uint style, NkView w, uint2 px, float sceneD, float3 stored)
     c *= 1.0 - NEKO_SCANLINES * lines * smoothstep(1.5, 4.0, 0.55 * cm);
     c = lerp(c, 1.0, 0.25 * halo * (1.0 - ink));
     c = lerp(c, float3(1.35, 1.35, 1.35), ink);
-    float nh = saturate(dot(w.n, normalize(normalize(NK_KEY) + w.v)));
+    float nh = saturate(dot(w.n, normalize(normalize(SL_KEY) + w.v)));
     c += NEKO_LIGHT * (0.12 * pow(1.0 - w.nv, 3.0) + 0.25 * smoothstep(0.4, 0.95, pow(nh, 80.0)));
     return c * NEKO_SCREEN;
 }

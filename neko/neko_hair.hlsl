@@ -31,7 +31,7 @@ void main(uint3 tid : SV_DispatchThreadID)
     {
         s.colour = s.colour.b * NK_MAUVE;
     }
-    float3 c = nk_lit(style, w, s, hair);
+    float3 c = nk_lit(tid.xy, style, w, s, hair);
     cm_mark_glow(tid.xy, smoothstep(0.0, 0.35, s.glow));
     nk_write(tid.xy, c);
 }

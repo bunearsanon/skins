@@ -16,7 +16,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
     float3 c = 0.0;
     if (style < 3u)
     {
-        c = ms_cloth(w, stored, 0.0);
+        c = ms_cloth(tid.xy, w, stored, 0.0);
     }
     else
     {

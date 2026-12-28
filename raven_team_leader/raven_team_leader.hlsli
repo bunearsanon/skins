@@ -33,7 +33,11 @@ bool rl_cuddly()
 
 float3 rl_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
 }
 
 float rl_top(float3 c)

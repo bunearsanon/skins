@@ -22,7 +22,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
         float3 colour = sl_to_linear(saturate(stored / HW_PLAIN));
         // Silk: a dark blue edge; thin film: IceQueenBlueGradient where the surface turns away.
         float away = 1.0 - w.nv;
-        float3 paint = hw_clothes(w, colour, 0.8);
+        float3 paint = hw_clothes(tid.xy, w, colour, 0.8);
         paint += float3(0.024, 0.05, 0.0625) * (0.15 * hw_power(away, 0.5)) + float3(0.10, 0.30, 0.80) * (0.035 * away * away);
         float3 teeth = sl_to_linear(stored / hw_top(stored)) * float3(0.55, 1.25, 1.9) * (0.8 + 0.6 * w.nv);
         c = lerp(paint, hw_bright(teeth * HIGHWIRE_GLOW), special);

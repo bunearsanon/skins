@@ -25,7 +25,11 @@ struct BtTexel
 // Read this first, before the camera is solved: fetched after it, Proton's D3DCompile returned black (seen on Sugar).
 float3 bt_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
 }
 
 BtTexel bt_decode(float3 s)

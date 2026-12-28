@@ -9,7 +9,7 @@ void main(uint3 tid : SV_DispatchThreadID)
     {
         return;
     }
-    float3 stored = wf_texel(tid.xy);
+    WfTexel t = wf_texel(tid.xy);
     WfView w = wf_view(tid.xy, sceneD);
-    wf_write(tid.xy, wf_all(w, stored, 0.6, 1.0));
+    wf_write(tid.xy, wf_all(w, t, 0.6, 1.0));
 }

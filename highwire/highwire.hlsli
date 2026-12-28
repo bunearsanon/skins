@@ -34,7 +34,11 @@ uint hw_style()
 
 float3 hw_stored(uint2 px)
 {
+#ifdef CM_HAS_MATERIAL
+    return sl_to_stored(cm_base_color(px));
+#else
     return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+#endif
 }
 
 float hw_top(float3 c)
@@ -122,18 +126,24 @@ float3 hw_ice(HwView w, float3 colour)
     return hw_bright(c * HIGHWIRE_ICE) + w.edge * 0.5;
 }
 
-// Clothes tell themselves apart by colour: bright and grey is metal, the rest cloth and leather.
-float3 hw_clothes(HwView w, float3 colour, float gloss)
+// Clothes and hardware: real metalness and roughness from GBuffer1/2 when bound.
+float3 hw_clothes(uint2 px, HwView w, float3 colour, float gloss)
 {
     float most = hw_top(colour);
     float vivid = saturate((most - min(colour.r, min(colour.g, colour.b))) / most);
     float grey = 1.0 - smoothstep(0.12, 0.30, vivid);
+#ifdef CM_HAS_MATERIAL
+    float metal = smoothstep(0.30, 0.65, cm_metalness(px));
+    float mirror = lerp(0.45, 0.80, 1.0 - cm_roughness(px));
+#else
     float metal = smoothstep(0.20, 0.42, most) * grey;
+    float mirror = 0.65;
+#endif
     colour *= 1.0 - 0.45 * smoothstep(0.03, 0.12, most) * (1.0 - metal) * (1.0 - smoothstep(0.30, 0.60, vivid)); // breast plate: the ramp keeps it dark
     float fuzz = 0.448 * (10.0 * saturate(0.355 * hw_power(1.0 - w.nv, 4.0)) + 1.0);
     float3 cloth = hw_matte(w, colour * 0.80 * lerp(1.0, saturate(fuzz + 0.35), 0.6));
     cloth += gloss * (0.018 * w.studio + 0.06 * w.shine);
-    float3 steel = hw_metal(w, colour * 1.15, 0.65);
+    float3 steel = hw_metal(w, colour * 1.15, mirror);
     return lerp(cloth, steel, metal) + w.edge * lerp(0.15, 0.45, metal) * float3(0.92, 0.96, 1.0);
 }
 

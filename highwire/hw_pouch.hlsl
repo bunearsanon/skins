@@ -18,7 +18,7 @@ void main(uint3 tid : SV_DispatchThreadID)
         HwTexel t = hw_texel(stored);
         float3 leather = float3(0.020, 0.020, 0.021) * (0.35 + 0.9 * t.level);
         float3 colour = lerp(leather, 0.55 * (0.4 + 0.7 * t.level), saturate(t.accent + t.second));
-        c = hw_clothes(w, colour, 1.0);
+        c = hw_clothes(tid.xy, w, colour, 1.0);
     }
     else
     {
