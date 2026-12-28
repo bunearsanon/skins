@@ -171,8 +171,8 @@
       "message": "Initial default skinpack release."
     },
     "veiled_glitch": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Fixed neck shading seam"
     },
     "wolfie": {
       "version": "2",
