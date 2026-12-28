@@ -1,0 +1,44 @@
+# The skin glows by itself. Direction, brightness and strips: veiled_glitch_settings.hlsli
+
+[[submesh]]
+name = "tarr_body"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "veiled_glitch_body.hlsl"
+# Not a matcap: noises, colours and curves, see veiled_glitch.hlsli
+matcap = "veiled_glitch_lut.png"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "tarr_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "veiled_glitch_hair.hlsl"
+# Not a matcap: noises, colours and curves, see veiled_glitch.hlsli
+matcap = "veiled_glitch_lut.png"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C365922A74EB]
+
+[[submesh]]
+name = "tarr_glow"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "veiled_glitch_glow.hlsl"
+# Not a matcap: noises, colours and curves, see veiled_glitch.hlsli
+matcap = "veiled_glitch_lut.png"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C6FC3ED4F8D1]
+

@@ -1,0 +1,186 @@
+{
+  "name": "WSS Default Skinpack",
+  "update_url": "https://raw.githubusercontent.com/bunearsanon/skins/main/manifest.json",
+  "packs": {
+    "akittu": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "alastor": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "bunnybone": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "caine": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "camille_battletail": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "catrin_glitch": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "decora_ironmouse": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "doomerbun": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "dotflare_ralsei": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "fortnite_n": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "fortnite_uzi": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "highwire": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "ironmouse": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "jax_nytte": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "kasane_teto": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "kawaii_team_leader": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "kimiko_five_tails": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "kinger": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "laughy_llama": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "meow_skulls": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "metalhead_meow_skulls": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "monika": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "nanachi_zy0n7": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "natsuki": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "neko": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "noelle": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "nyanna_n": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "nyanna_sdv": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "nyanna_uzi": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "perlica": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "pomni": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "ralsei": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "raven_team_leader": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "reg": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "renamon": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "rosie": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "sayori": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "selkie": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "spice": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "sugar": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "sunspot": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "umbra_kainet": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "veiled_glitch": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "wolfie": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    },
+    "yuri": {
+      "version": "1",
+      "message": "Initial default skinpack release."
+    }
+  }
+}

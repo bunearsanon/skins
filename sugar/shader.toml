@@ -1,0 +1,62 @@
+# Brightness, light, glitter, candle: sugar_settings.hlsli
+
+[[submesh]]
+name = "sugar_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sugar_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "sugar_body_sugar"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sugar_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77F6D909DA8F3]
+
+[[submesh]]
+name = "sugar_body_blacktie"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sugar_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7506C27DA45B2]
+
+[[submesh]]
+name = "sugar_head_pumpkin"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sugar_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79E6B38EA81CB]
+
+[[submesh]]
+name = "sugar_head_candy"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sugar_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A755AEAEF1566E]
+

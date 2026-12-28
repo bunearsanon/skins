@@ -1,0 +1,268 @@
+# rim_power is not a rim here: it is the number of the style. Brightness, light, blinking: neko_settings.hlsli
+
+[[submesh]]
+name = "neko_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+
+[[submesh]]
+name = "neko_body_default"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77715F3F8F4CA]
+
+
+[[submesh]]
+name = "neko_hood_default"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79D4C2D547157]
+
+
+[[submesh]]
+name = "neko_hair_default"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77F8E3492CC2B]
+
+
+[[submesh]]
+name = "neko_body_roar"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7BC40CEAFA2F9]
+
+
+[[submesh]]
+name = "neko_hood_roar"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A02F0A2C104C]
+
+
+[[submesh]]
+name = "neko_hair_roar"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75F74BA0682DD]
+
+
+[[submesh]]
+name = "neko_body_gold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FE963217F18B]
+
+
+[[submesh]]
+name = "neko_hood_gold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B23005E11C0F]
+
+
+[[submesh]]
+name = "neko_hair_gold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E913156664C4]
+
+
+[[submesh]]
+name = "neko_body_holofoil"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73664D0466793]
+
+
+[[submesh]]
+name = "neko_hood_holofoil"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A730624D3625CC]
+
+
+[[submesh]]
+name = "neko_hair_holofoil"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79A387D6DD904]
+
+
+[[submesh]]
+name = "neko_body_ice"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7209C2DF24F0F]
+
+
+[[submesh]]
+name = "neko_hood_ice"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C4179FA77DAC]
+
+
+[[submesh]]
+name = "neko_hair_ice"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A72579BA0761E4]
+
+
+[[submesh]]
+name = "neko_body_galaxy"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75E6BFE5609A5]
+matcap = "neko_sky.png" # not a matcap: nebula, stars, flames, see nk_picture in neko.hlsli
+
+[[submesh]]
+name = "neko_hood_galaxy"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CCDFF113C9B7]
+matcap = "neko_sky.png" # not a matcap: nebula, stars, flames, see nk_picture in neko.hlsli
+
+[[submesh]]
+name = "neko_hair_galaxy"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "neko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A753F0B013D4D1]
+matcap = "neko_sky.png" # not a matcap: nebula, stars, flames, see nk_picture in neko.hlsli
+

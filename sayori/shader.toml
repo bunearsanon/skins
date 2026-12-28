@@ -1,0 +1,50 @@
+# Brightness, shade, outline: sayori_settings.hlsli
+
+[[submesh]]
+name = "sayori_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sayori_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "sayori_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sayori_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7000E5810DFC4]
+
+[[submesh]]
+name = "sayori_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sayori_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CDFC5BBD53F6]
+
+[[submesh]]
+name = "sayori_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sayori_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B42B9FAD4B4D]
+

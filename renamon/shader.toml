@@ -1,0 +1,47 @@
+# Renamon (ALWB / Kespr) — Plug-and-Play Custom Toon Material Profile (v2.0.0)
+# Auto-discovered by larp (`LARP_CUSTOM_MATERIALS=1`) from:
+#   <exe_dir>/mods/stream/avatars/renamon/shader.toml
+#
+# Uses v2.0.0 auto-allocated `profile_id = "auto"` (pinned IDs 1=Fizzarolli & 2=Akittu register
+# first, so Renamon cleanly receives ID 3+ with zero conflicts) and `texture_hash = "auto"`
+# (`synth_tex_hash("renamon") = 0xA7A79A9B7CE8616B`, zero hardcoded ttdb_offsets!).
+
+[[submesh]]
+name = "renamon"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+# Soft Poiyomi toon ramp (Renamon's original `gray to white.png` from RenamonBody.mat / Fluff.mat)
+# Matches `_ShadowColor = [0.70, 0.75, 0.85]`, `_EnableOutlines = 0` (soft anime fur shading)
+toon_enabled = true
+ramp = "gray_to_white.png"
+shadow_threshold = 0.24
+shadow_smoothness = 0.14
+shadow_tint = [0.70, 0.75, 0.85]
+lit_plateau = 1.18
+shadow_floor = 0.52
+flatness = 0.88
+pbr_blend = 0.0
+
+# Subtle golden-warm Fresnel rim so golden fur & purple sleeves separate cleanly at night
+rim_enabled = true
+rim_color = [1.0, 0.86, 0.62]
+rim_power = 4.2
+rim_intensity = 0.22
+rim_light_mask = 0.72
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+# RenamonBody.mat has `_EnableOutlines = 0` (soft fur silhouette, no heavy black ink outline)
+outline_enabled = false
+
+# Cyan-blue HDR emissive pop matching `RenamonEyesFancy.mat` (`_EnableEmission = 1`, `_EmissionColor = [0.002, 0.617, 0.644]`)
+emissive_enabled = true
+emissive_color = [0.05, 0.82, 0.90]
+emissive_intensity = 0.48
+emissive_threshold = 0.58
+
+# Plug-and-play synthetic TTDB draw-call matching (`synth_tex_hash("renamon") = 0xA7A79A9B7CE8616B`)
+texture_hash = "auto"

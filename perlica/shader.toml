@@ -1,0 +1,62 @@
+# Brightness, shade, outline, highlights, tights: perlica_settings.hlsli
+
+[[submesh]]
+name = "perlica_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "pl_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "perlica_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "pl_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77AC29556DFB6]
+
+[[submesh]]
+name = "perlica_coat"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "pl_coat.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F75031AB5C55]
+
+[[submesh]]
+name = "perlica_dress"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "pl_dress.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A70E2C1E54D348]
+
+[[submesh]]
+name = "perlica_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "pl_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A739B8BA614FFB]
+

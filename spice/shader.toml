@@ -1,0 +1,50 @@
+# Brightness, light, sequins, glow: spice_settings.hlsli
+
+[[submesh]]
+name = "spice_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "spice_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "spice_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "spice_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7142C38F2C452]
+
+[[submesh]]
+name = "spice_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "spice_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78B2B6AEEBCD6]
+
+[[submesh]]
+name = "spice_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "spice_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A785F66FB8A877]
+

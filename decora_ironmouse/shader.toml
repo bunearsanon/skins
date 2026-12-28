@@ -1,0 +1,172 @@
+# rim_power is not a rim here: 1 is the style Decora Ironmouse, 2 Demon Decora (decora.hlsli).
+# Brightness, shade, outline, highlights: decora_settings.hlsli
+
+[[submesh]]
+name = "decora_ironmouse_base"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "decora_ironmouse_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A712F9D7EC5142]
+
+[[submesh]]
+name = "decora_ironmouse_hair_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76F1B4A2CE7AC]
+
+[[submesh]]
+name = "decora_ironmouse_clips_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_clips.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7EF1B2678D1C9]
+
+[[submesh]]
+name = "decora_ironmouse_upper_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75F0B7E963349]
+
+[[submesh]]
+name = "decora_ironmouse_lower_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A72DED728DEE74]
+
+[[submesh]]
+name = "decora_ironmouse_tail_decora"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79257510B565F]
+
+[[submesh]]
+name = "decora_ironmouse_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CE9FBEC908BC]
+
+[[submesh]]
+name = "decora_ironmouse_hair_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7073A8C772F16]
+
+[[submesh]]
+name = "decora_ironmouse_clips_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_clips.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A726F070A7B336]
+
+[[submesh]]
+name = "decora_ironmouse_upper_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A733FAF5254E0C]
+
+[[submesh]]
+name = "decora_ironmouse_lower_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78F7324746155]
+
+[[submesh]]
+name = "decora_ironmouse_tail_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "dm_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FAAAD1E310B3]
+

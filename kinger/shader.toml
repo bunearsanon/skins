@@ -1,0 +1,14 @@
+[[submesh]]
+name = "kinger"
+profile_id = "auto"
+texture_hashes = [0xA7A7DD88E120EACB, 0xA7A79B56BB97E9F9, 0xA7A7F40EC343876D]
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]

@@ -1,0 +1,405 @@
+# rim_power is not a rim here: it is the number of the style. Brightness, light, glow: meow_skulls_settings.hlsli
+
+[[submesh]]
+name = "meow_skulls_eyes"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_base.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "meow_skulls_upper_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7242A59E0FB37]
+
+[[submesh]]
+name = "meow_skulls_lower_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B16C2852E0A9]
+
+[[submesh]]
+name = "meow_skulls_head_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75B7B2D67BF71]
+
+[[submesh]]
+name = "meow_skulls_hat_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_hat.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F57723860235]
+
+[[submesh]]
+name = "meow_skulls_chain_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_chain.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77212B46FCBF6]
+
+[[submesh]]
+name = "meow_skulls_tail_classic"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A798582EC4B0AE]
+
+[[submesh]]
+name = "meow_skulls_upper_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A726A28DDF5D3F]
+
+[[submesh]]
+name = "meow_skulls_lower_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A708738C063BDE]
+
+[[submesh]]
+name = "meow_skulls_head_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C6C05C408CA8]
+
+[[submesh]]
+name = "meow_skulls_hat_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_hat.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F5A7E8AB3BB9]
+
+[[submesh]]
+name = "meow_skulls_chain_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_chain.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7533CBB82AA70]
+
+[[submesh]]
+name = "meow_skulls_tail_cloud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A740C607304F03]
+
+[[submesh]]
+name = "meow_skulls_upper_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75099CB9772F7]
+
+[[submesh]]
+name = "meow_skulls_lower_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DC0A81279811]
+
+[[submesh]]
+name = "meow_skulls_head_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FBF3DDBBBAA1]
+
+[[submesh]]
+name = "meow_skulls_hat_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_hat.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7EA6999BD09E2]
+
+[[submesh]]
+name = "meow_skulls_chain_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_chain.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A725AC99304A31]
+
+[[submesh]]
+name = "meow_skulls_tail_celestial"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A705765DFF2C79]
+
+[[submesh]]
+name = "meow_skulls_upper_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7983B83994F14]
+
+[[submesh]]
+name = "meow_skulls_lower_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78B188FA55BD9]
+
+[[submesh]]
+name = "meow_skulls_head_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7AC9285B6E713]
+
+[[submesh]]
+name = "meow_skulls_hat_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_hat.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FAA3B722055D]
+
+[[submesh]]
+name = "meow_skulls_chain_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_chain.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73979917DEADB]
+
+[[submesh]]
+name = "meow_skulls_tail_spectral"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A792D9F54412D4]
+
+[[submesh]]
+name = "meow_skulls_upper_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7ADC23073DE05]
+
+[[submesh]]
+name = "meow_skulls_lower_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7924DD2A13073]
+
+[[submesh]]
+name = "meow_skulls_head_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F016823CB5EC]
+
+[[submesh]]
+name = "meow_skulls_hat_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_hat.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79671DC5B2D6E]
+
+[[submesh]]
+name = "meow_skulls_chain_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_chain.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7852FF3DDE342]
+
+[[submesh]]
+name = "meow_skulls_tail_aurelian"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "ms_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A771DA57E2201E]
+

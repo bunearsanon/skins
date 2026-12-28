@@ -1,0 +1,14 @@
+[[submesh]]
+name = "caine"
+profile_id = "auto"
+texture_hashes = [0xA7A74E14FC437E10, 0xA7A70BFFCD8EF320, 0xA7A76F1C808313BD]
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]

@@ -1,0 +1,86 @@
+# Brightness, light, fuzz, glow, smoke: bunnybone_settings.hlsli
+
+[[submesh]]
+name = "bunnybone_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "bunnybone_sweater"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_sweater.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DC877FAFC050]
+
+[[submesh]]
+name = "bunnybone_wraps"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_wraps.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A703A1470AB43D]
+
+[[submesh]]
+name = "bunnybone_shoes"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_shoes.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A71EEB9D7BDF7D]
+
+[[submesh]]
+name = "bunnybone_bow"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_bow.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75EA3090E879A]
+
+[[submesh]]
+name = "bunnybone_clip"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_trim.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77317B373CDC0]
+
+[[submesh]]
+name = "bunnybone_charms"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bb_trim.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E68BB6ABD1C0]
+

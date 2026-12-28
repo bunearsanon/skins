@@ -1,0 +1,58 @@
+[[submesh]]
+name = "nyanna_uzi"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "nyanna_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.13
+shadow_tint = [0.74, 0.77, 0.87]
+lit_plateau = 1.10
+shadow_floor = 0.58
+flatness = 0.90
+pbr_blend = 0.0
+
+# Black clothes against the night.
+rim_enabled = true
+rim_color = [0.74, 0.68, 0.88]
+rim_power = 4.6
+rim_intensity = 0.20
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.50, 0.38, 1.25]
+texture_hash = "auto"
+
+[[submesh]]
+name = "nyanna_uzi_orange"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "nyanna_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.13
+shadow_tint = [0.74, 0.77, 0.87]
+lit_plateau = 1.10
+shadow_floor = 0.58
+flatness = 0.90
+pbr_blend = 0.0
+
+# Black clothes against the night.
+rim_enabled = true
+rim_color = [0.74, 0.68, 0.88]
+rim_power = 4.6
+rim_intensity = 0.20
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+texture_hashes = [0xA7A7F744A9E126CE, 0xA7A7EE2B091EA09B]

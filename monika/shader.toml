@@ -1,0 +1,74 @@
+# Brightness, shade, outline, highlights: monika_settings.hlsli
+
+[[submesh]]
+name = "monika_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "monika_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7BCBF0A5D420D]
+
+[[submesh]]
+name = "monika_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A793176B4BFF76]
+
+[[submesh]]
+name = "monika_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73C8A1956C967]
+
+[[submesh]]
+name = "monika_skirt"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_skirt.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F751C562FA32]
+
+[[submesh]]
+name = "monika_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "monika_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C3870560906E]
+

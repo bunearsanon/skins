@@ -1,0 +1,48 @@
+# Public Doomer Bun (lilbvn) — Plug-and-Play Custom Toon Material Profile (v2.0.7)
+# Auto-discovered by larp (`LARP_CUSTOM_MATERIALS=1`) from:
+#   <exe_dir>/mods/stream/avatars/doomerbun/shader.toml
+#
+# Uses auto-allocated `profile_id = "auto"` (pinned IDs 1=Fizzarolli & 2=Akittu register first)
+# and `texture_hash = "auto"` (`synth_tex_hash("doomerbun") = 0xA7A7010099B9F122`, zero hardcoded ttdb_offsets!).
+
+[[submesh]]
+name = "doomerbun"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+# Soft Poiyomi Toon Outline Early cel-shading matching skin 1.mat / tshirt 1.mat
+# (_ShadowColor = [0.70, 0.75, 0.85], soft pastel-grey shadow on white bunny fur)
+toon_enabled = true
+ramp = "doomerbun_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.10
+shadow_tint = [0.74, 0.75, 0.82]
+lit_plateau = 1.12
+shadow_floor = 0.58
+flatness = 0.92
+pbr_blend = 0.0
+
+# Subtle cool-lavender Fresnel rim so matte black doomer clothes separate crisply at night
+rim_enabled = true
+rim_color = [0.85, 0.78, 0.84]
+rim_power = 4.6
+rim_intensity = 0.22
+rim_light_mask = 0.70
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+# Subtle plum-charcoal ink silhouette outline matching Poiyomi _EnableOutlines = 1 (_LineWidth = 0.0015)
+outline_enabled = true
+outline_color = [0.14, 0.11, 0.14]
+outline_width_px = 1.4
+outline_depth_bias = 0.015
+outline_max_dist = 35.0
+outline_hull = false
+
+# Muted pastel doomer palette has no glowing eyes
+emissive_enabled = false
+
+# Plug-and-play synthetic TTDB draw-call matching (`synth_tex_hash("doomerbun") = 0xA7A7010099B9F122`)
+texture_hash = "auto"

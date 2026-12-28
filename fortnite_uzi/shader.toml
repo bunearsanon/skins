@@ -1,0 +1,74 @@
+# Brightness, glow, light, rim, highlights: fnuzi_settings.hlsli
+
+[[submesh]]
+name = "fortnite_uzi_base"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "fortnite_uzi_head_animated"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74D4F638103F4]
+
+[[submesh]]
+name = "fortnite_uzi_head_static"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7934D443359DF]
+
+[[submesh]]
+name = "fortnite_uzi_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F40ABD73A8EF]
+
+[[submesh]]
+name = "fortnite_uzi_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F3CC78860FCE]
+
+[[submesh]]
+name = "fortnite_uzi_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "uz_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A735EE780CFA8D]
+

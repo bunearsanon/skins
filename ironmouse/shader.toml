@@ -1,0 +1,74 @@
+# Brightness, shade, outline, highlights: ironmouse_settings.hlsli
+
+[[submesh]]
+name = "ironmouse_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "ironmouse_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7615A76A0598B]
+
+[[submesh]]
+name = "ironmouse_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7833CEB222B09]
+
+[[submesh]]
+name = "ironmouse_skirt"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_skirt.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A745207494E35D]
+
+[[submesh]]
+name = "ironmouse_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7D1CF707915DF]
+
+[[submesh]]
+name = "ironmouse_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "im_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78362FE00353C]
+

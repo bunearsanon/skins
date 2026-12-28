@@ -1,0 +1,62 @@
+# Brightness, shade, outline, highlights: natsuki_settings.hlsli
+
+[[submesh]]
+name = "natsuki_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "natsuki_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "natsuki_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "natsuki_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A720F7A38E6FDD]
+
+[[submesh]]
+name = "natsuki_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "natsuki_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A739A87FBAF587]
+
+[[submesh]]
+name = "natsuki_skirt"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "natsuki_skirt.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A772A37A1534E5]
+
+[[submesh]]
+name = "natsuki_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "natsuki_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73EDEF7DA32A8]
+

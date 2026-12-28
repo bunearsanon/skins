@@ -1,0 +1,14 @@
+[[submesh]]
+name = "pomni"
+profile_id = "auto"
+texture_hash = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]

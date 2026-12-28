@@ -1,0 +1,119 @@
+# rim_power is not a rim here: it is the number of the style. Brightness, light, glow: sunspot_settings.hlsli
+
+[[submesh]]
+name = "sunspot_eyes"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_eyes.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "sunspot_body_sun"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C00FE9A3C0B4]
+
+[[submesh]]
+name = "sunspot_belt_sun"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_outfit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7EB8A122AD2A9]
+
+[[submesh]]
+name = "sunspot_jacket_sun"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_outfit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A705B3015520B3, 0xA7A7B64BCD41F695]
+
+[[submesh]]
+name = "sunspot_head_sun"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74A54C55478C7, 0xA7A7525C60CB75B6]
+
+[[submesh]]
+name = "sunspot_body_cold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A727C6C35B31F9]
+
+[[submesh]]
+name = "sunspot_belt_cold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_outfit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7D8A395286600]
+
+[[submesh]]
+name = "sunspot_jacket_cold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_outfit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A767BCCAF77544, 0xA7A7CBB99E35B265]
+
+[[submesh]]
+name = "sunspot_head_cold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7673B2BA94C9B, 0xA7A74F282285AB51]
+

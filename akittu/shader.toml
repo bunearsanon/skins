@@ -1,0 +1,79 @@
+# Akittu (Stylistic Experiment) — Custom Toon Material Profile (profile_id = 2)
+# Auto-discovered by larp (`LARP_CUSTOM_MATERIALS=1`) from:
+#   <exe_dir>/mods/stream/avatars/akittu/shader.toml
+#
+# Uses Akittu's distinct DirectStorage TTDB diffuse slot (`0xB56554179A4C01C1`) so both
+# Male (Jason) and Female (Lucia) base meshes plus all 6 live bodygroups share one cohesive
+# Poiyomi-inspired cel-shaded look without colliding with Fizzarolli (`profile_id = 1`).
+
+[[submesh]]
+name = "akittu"
+profile_id = 2
+priority = 20
+enabled = true
+
+# Cel-shading toon ramp (Akittu's original Poiyomi T_Default_SR.png)
+# Matches BodyLIT.mat / CosmeticsLit.mat (_ShadowOffset=0.275, _ShadowColor=[0.70,0.75,0.85])
+toon_enabled = true
+ramp = "T_Default_SR.png"
+shadow_threshold = 0.28
+shadow_smoothness = 0.06
+shadow_tint = [0.70, 0.75, 0.85]
+lit_plateau = 1.24
+shadow_floor = 0.48
+flatness = 0.94
+pbr_blend = 0.0
+
+# Warm silhouette Fresnel rim matching BodyLIT.mat _RimColor so dark fur reads crisply at night
+rim_enabled = true
+rim_color = [0.92, 0.72, 0.68]
+rim_power = 4.5
+rim_intensity = 0.24
+rim_light_mask = 0.75
+
+# Crisp stylized silhouette outline matching Poiyomi _EnableOutlines = 1
+outline_enabled = true
+outline_color = [0.03, 0.02, 0.05]
+outline_width_px = 1.6
+outline_depth_bias = 0.015
+outline_max_dist = 35.0
+outline_hull = false
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+# Warm HDR emissive pop on the fiery orange tail tips
+emissive_enabled = true
+emissive_color = [1.0, 0.78, 0.30]
+emissive_intensity = 0.42
+emissive_threshold = 0.52
+
+# Standalone draw-call matching against Akittu's DirectStorage diffuse override (ttdb_peds_1_3.ttpf)
+ttdb_offsets = [0x28d3b300, 0x28d3c400, 0x28d3fa00, 0x28d4d600]
+texture_hashes = [0xB56554179A4C01C1]
+
+# The eyes. When a colour is picked in the menu, the plugin sends this same profile (EYE_PROFILE in vrc_params.rs)
+# with the colour in matcap_tint, so keep the two in step.
+[[submesh]]
+name = "akittu_eyes"
+profile_id = 40
+priority = 30
+enabled = true
+toon_enabled = true
+shadow_threshold = 0.28
+shadow_smoothness = 0.06
+shadow_tint = [0.70, 0.75, 0.85]
+lit_plateau = 1.24
+shadow_floor = 0.48
+flatness = 0.94
+pbr_blend = 0.0
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = true
+emissive_color = [1.0, 0.78, 0.30]
+emissive_intensity = 0.42
+emissive_threshold = 0.52
+custom_hlsl = "eyes_hsv.hlsl"
+post_uber = true
+matcap_tint = [0.0, 1.0, 1.0]
+texture_hashes = [0xA7A74BF7427FAF27]

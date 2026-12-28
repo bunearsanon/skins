@@ -1,0 +1,289 @@
+# rim_power is not a rim here: it is the number of a palette (kawaii_paints.hlsli) or of a menu entry (kawaii_switch.hlsl).
+# Brightness, shade, outline: kawaii_settings.hlsli
+
+[[submesh]]
+name = "kawaii_team_leader_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "kawaii_team_leader_upper_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A766D50B827A30]
+
+[[submesh]]
+name = "kawaii_team_leader_lower_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B49299103E6B]
+
+[[submesh]]
+name = "kawaii_team_leader_upper_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76074CCC5246C]
+
+[[submesh]]
+name = "kawaii_team_leader_lower_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 7.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A71990757F1B48]
+
+[[submesh]]
+name = "kawaii_team_leader_upper_s"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7ACF063042785]
+
+[[submesh]]
+name = "kawaii_team_leader_lower_s"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 8.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7AA3AEB8472B4]
+
+[[submesh]]
+name = "kawaii_team_leader_off_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 9.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A70B62898DF3BA, 0xA7A7D9F9566ABED9]
+
+[[submesh]]
+name = "kawaii_team_leader_off_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 10.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7AA153BB364D5]
+
+[[submesh]]
+name = "kawaii_team_leader_up_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 11.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C30636862227, 0xA7A781246A4CE3D1]
+
+[[submesh]]
+name = "kawaii_team_leader_up_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 12.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73192A968B540]
+
+[[submesh]]
+name = "kawaii_team_leader_bear_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 13.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E5701C3A2D53, 0xA7A75D3F07C555A0]
+
+[[submesh]]
+name = "kawaii_team_leader_bear_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_solver.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 14.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DE83332B6589]
+
+[[submesh]]
+name = "kawaii_team_leader_mask_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 17.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F0F92C34A24A, 0xA7A713C491FA65D2]
+
+[[submesh]]
+name = "kawaii_team_leader_mask_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 18.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77B56281E4756]
+
+[[submesh]]
+name = "kawaii_team_leader_charm_k"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 15.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A722AF97C8BFA9]
+
+[[submesh]]
+name = "kawaii_team_leader_charm_d"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_piece.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 16.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C45F2F948B01]
+
+[[submesh]]
+name = "kawaii_team_leader_cel"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_switch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A22FD7F758D6]
+
+[[submesh]]
+name = "kawaii_team_leader_outlined"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_switch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A72C97939D6F42]
+
+[[submesh]]
+name = "kawaii_team_leader_gradient"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_switch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74455218337C8]
+
+[[submesh]]
+name = "kawaii_team_leader_level_off"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_switch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 11.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C0BE64E2195A]
+
+[[submesh]]
+name = "kawaii_team_leader_level_on"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kawaii_switch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 12.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7557AF3573DF6]
+

@@ -1,0 +1,679 @@
+# rim_power is not a rim here: it says which piece of clothing this is, or which menu entry (rosie.hlsli).
+# Brightness, jelly, sheen, glow: rosie_settings.hlsli. The colours: rosie_colours.hlsli
+
+[[submesh]]
+name = "rosie_body"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["auto", "0xA7A76F2AAE1A9EDB", "0xA7A741934AD775A2", "0xA7A76E8AAC7EC0E2", "0xA7A7FEEB47176EAC", "0xA7A744E8F59A4DA2", "0xA7A781773FBD58A6", "0xA7A786D5CD4C3E51", "0xA7A79C7A6711B1FD", "0xA7A75CECFB84DA69"]
+
+[[submesh]]
+name = "rosie_shorts"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7BC93F535C104"]
+
+[[submesh]]
+name = "rosie_jeans"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7A51916718240"]
+
+[[submesh]]
+name = "rosie_leggings"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A751F3F2E6B28B"]
+
+[[submesh]]
+name = "rosie_glasses"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_glasses.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A717A42328C793", "0xA7A726097C72C450", "0xA7A71E2ECE046B1F", "0xA7A71B8C06C1C13E", "0xA7A777C811ADAA6B", "0xA7A7A30DBE8A9523", "0xA7A73E4801C338B7", "0xA7A755BDC617E46D"]
+
+[[submesh]]
+name = "rosie_sprite_bubblegum"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A719BF51D513C9"]
+
+[[submesh]]
+name = "rosie_sprite_nox"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A71F51F0DC9D09"]
+
+[[submesh]]
+name = "rosie_sprite_stitchup"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7F6F63EA0CC72"]
+
+[[submesh]]
+name = "rosie_sprite_fixem"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A778EAD460D13A"]
+
+[[submesh]]
+name = "rosie_sprite_burdie"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7E97E2576BC75"]
+
+[[submesh]]
+name = "rosie_sprite_zp"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A713FF1F43B07D"]
+
+[[submesh]]
+name = "rosie_sprite_pepp"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 7.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7E0548C3B3A98"]
+
+[[submesh]]
+name = "rosie_sprite_durrry"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 8.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7FD6A132B7E36"]
+
+[[submesh]]
+name = "rosie_sprite_rksh"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 9.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7F2776C31C5E5"]
+
+[[submesh]]
+name = "rosie_sprite_maddival"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 10.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7662119C10003"]
+
+[[submesh]]
+name = "rosie_sprite_sk"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 11.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7D6F8F84B4159"]
+
+[[submesh]]
+name = "rosie_sprite_cammo"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 12.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7FF11E154D455"]
+
+[[submesh]]
+name = "rosie_sprite_dirk"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 13.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7DEBA8F4A86D0"]
+
+[[submesh]]
+name = "rosie_sprite_snowbud"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 14.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7C7BD397584AA"]
+
+[[submesh]]
+name = "rosie_sprite_fin"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 15.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A79697D5E46A64"]
+
+[[submesh]]
+name = "rosie_sprite_mg"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 16.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A74282AB365C96"]
+
+[[submesh]]
+name = "rosie_sprite_v"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 17.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A79CB58104D779"]
+
+[[submesh]]
+name = "rosie_sprite_specks"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 18.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7F92F0FA9DFC9"]
+
+[[submesh]]
+name = "rosie_sprite_chiri"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 19.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7C3496C85B04C"]
+
+[[submesh]]
+name = "rosie_sprite_gol"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 20.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7CDBC1F54BB73"]
+
+[[submesh]]
+name = "rosie_sprite_glitch"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_sprite.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 21.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A791B782D511AC"]
+
+[[submesh]]
+name = "rosie_mix_pair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7768D391A169A"]
+
+[[submesh]]
+name = "rosie_mix_first"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A71902FD91EC71"]
+
+[[submesh]]
+name = "rosie_mix_second"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A75679D8840CA4"]
+
+[[submesh]]
+name = "rosie_mix_swapped"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A775970D21FAD4"]
+
+[[submesh]]
+name = "rosie_mix_glow_pair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7BD45583CCF71"]
+
+[[submesh]]
+name = "rosie_mix_glow_first"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A70D020C947A21"]
+
+[[submesh]]
+name = "rosie_mix_glow_second"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 7.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A74CCE3B2D5329"]
+
+[[submesh]]
+name = "rosie_mix_glow_swapped"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_mix.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 8.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A72C4F73D0FB19"]
+
+[[submesh]]
+name = "rosie_top_original"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A72E2A26924CD0"]
+
+[[submesh]]
+name = "rosie_top_black"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7FF8A03F54CC1"]
+
+[[submesh]]
+name = "rosie_top_pink"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7BC3F1387B28C"]
+
+[[submesh]]
+name = "rosie_top_royal"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7853AED770AA9"]
+
+[[submesh]]
+name = "rosie_top_seafoam"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7B03004CE252D"]
+
+[[submesh]]
+name = "rosie_top_cream"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7A1D81DF28400"]
+
+[[submesh]]
+name = "rosie_top_yellow"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 7.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7F52BCE1EC2BB"]
+
+[[submesh]]
+name = "rosie_top_red"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 8.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7FAF731525312"]
+
+[[submesh]]
+name = "rosie_top_purple"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 9.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7C6F047EF8AAE"]
+
+[[submesh]]
+name = "rosie_bottom_original"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A702DB1A5FD07E"]
+
+[[submesh]]
+name = "rosie_bottom_black"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A702C1D90B3DDA"]
+
+[[submesh]]
+name = "rosie_bottom_white"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A74BE5A21041AF"]
+
+[[submesh]]
+name = "rosie_bottom_royal"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A74C80EE6EA162"]
+
+[[submesh]]
+name = "rosie_bottom_seafoam"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7A4E3908C7E70"]
+
+[[submesh]]
+name = "rosie_bottom_ochre"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 6.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7786C12CB8F3A"]
+
+[[submesh]]
+name = "rosie_bottom_yellow"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 7.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A724C9772E1C96"]
+
+[[submesh]]
+name = "rosie_bottom_red"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 8.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A7C2A8BD8FF4FE"]
+
+[[submesh]]
+name = "rosie_bottom_purple"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rosie_bottom.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 9.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = ["0xA7A747F8CA3A8FC1"]
+

@@ -1,0 +1,47 @@
+[[submesh]]
+name = "jax_nytte"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft_own.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]
+
+texture_hash = "auto"
+
+[[submesh]]
+name = "jax_nytte_clothes"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft_own.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]
+
+texture_hashes = [0xA7A785CFDB4160BA, 0xA7A7AC9873C87D63, 0xA7A7960D119D68E2, 0xA7A76FAF6B1613D2, 0xA7A7A3BAC46BBC5E, 0xA7A79C17A5D04959]
+
+[[submesh]]
+name = "jax_nytte_ears"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_soft_folding.hlsl"
+matcap_tint = [1.0, 0.18, 1.0]
+
+texture_hashes = [0xA7A798CFEF3A6729, 0xA7A7DD0577ED004D, 0xA7A7256E1FE1D8FB, 0xA7A7A0F736842B43]

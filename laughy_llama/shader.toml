@@ -1,0 +1,115 @@
+[[submesh]]
+name = "laughy_llama"
+profile_id = "auto"
+priority = 20
+enabled = true
+texture_hash = "auto"
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.40
+shadow_smoothness = 0.20
+shadow_tint = [0.76, 0.74, 0.88]
+lit_plateau = 1.08
+shadow_floor = 0.52
+flatness = 0.50
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.86, 0.80, 1.00]
+rim_power = 4.2
+rim_intensity = 0.20
+rim_light_mask = 0.65
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "laughy_llama_nose"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7530E1C3CE30D]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.40
+shadow_smoothness = 0.20
+shadow_tint = [0.76, 0.74, 0.88]
+lit_plateau = 1.08
+shadow_floor = 0.52
+flatness = 0.50
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.00, 0.92, 0.80]
+rim_power = 4.2
+rim_intensity = 0.16
+rim_light_mask = 0.65
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.45, 0.80, 1.35]
+
+[[submesh]]
+name = "laughy_llama_horn"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7FA1B6485E66C]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.40
+shadow_smoothness = 0.20
+shadow_tint = [0.76, 0.74, 0.88]
+lit_plateau = 1.08
+shadow_floor = 0.52
+flatness = 0.50
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.00, 0.95, 1.00]
+rim_power = 4.2
+rim_intensity = 0.12
+rim_light_mask = 0.65
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.45, 0.80, 1.35]
+
+[[submesh]]
+name = "laughy_llama_watch"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7F1C17983968A, 0xA7A7DDA65D8F5EED, 0xA7A71EF005C62E7F, 0xA7A7B810EE9B5BA6]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.40
+shadow_smoothness = 0.20
+shadow_tint = [0.76, 0.74, 0.88]
+lit_plateau = 1.08
+shadow_floor = 0.52
+flatness = 0.50
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.00, 0.92, 0.84]
+rim_power = 4.2
+rim_intensity = 0.16
+rim_light_mask = 0.65
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.45, 0.80, 1.35]
+

@@ -1,0 +1,74 @@
+# Brightness, shade, outline, highlights: yuri_settings.hlsli
+
+[[submesh]]
+name = "yuri_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "yuri_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A0459A5CDCD7]
+
+[[submesh]]
+name = "yuri_back"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_back.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7BDBF932D4843]
+
+[[submesh]]
+name = "yuri_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A773C0CC011416]
+
+[[submesh]]
+name = "yuri_skirt"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_skirt.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E0BC6D44399D]
+
+[[submesh]]
+name = "yuri_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "yuri_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79777E3B908CD]
+

@@ -1,0 +1,56 @@
+[[submesh]]
+name = "selkie"
+profile_id = "auto"
+texture_hash = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.30
+shadow_smoothness = 0.08
+shadow_tint = [0.80, 0.74, 0.86]
+lit_plateau = 1.10
+shadow_floor = 0.66
+flatness = 0.95
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.00, 0.90, 0.84]
+rim_power = 4.6
+rim_intensity = 0.12
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "selkie_clothes"
+profile_id = "auto"
+texture_hashes = [0xA7A7BF1022164701, 0xA7A701AA5517D1FD, 0xA7A70ED923F78624]
+priority = 30
+enabled = true
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.30
+shadow_smoothness = 0.08
+shadow_tint = [0.80, 0.74, 0.86]
+lit_plateau = 1.10
+shadow_floor = 0.66
+flatness = 0.95
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.00, 0.90, 0.84]
+rim_power = 4.6
+rim_intensity = 0.18
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+

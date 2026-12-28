@@ -1,0 +1,87 @@
+[[submesh]]
+name = "ralsei"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ralsei_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.78, 0.75, 0.86]
+lit_plateau = 1.08
+shadow_floor = 0.60
+flatness = 0.92
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.95, 0.90, 0.92]
+rim_power = 4.6
+rim_intensity = 0.16
+rim_light_mask = 0.72
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+outline_enabled = false
+emissive_enabled = false
+
+texture_hash = "auto"
+
+[[submesh]]
+name = "ralsei_light"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ralsei_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.78, 0.75, 0.86]
+lit_plateau = 1.08
+shadow_floor = 0.60
+flatness = 0.92
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.95, 0.90, 0.92]
+rim_power = 4.6
+rim_intensity = 0.16
+rim_light_mask = 0.72
+
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+outline_enabled = false
+emissive_enabled = false
+
+texture_hashes = [0xA7A779B15DF7B82A, 0xA7A78872DDC839A3, 0xA7A72856586617CD, 0xA7A7F12A994EFEC7]
+
+[[submesh]]
+name = "ralsei_dark"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ralsei_ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.78, 0.75, 0.86]
+lit_plateau = 1.08
+shadow_floor = 0.60
+flatness = 0.92
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.80, 0.86, 1.00]
+rim_power = 3.0
+rim_intensity = 0.42
+rim_light_mask = 0.60
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.0, 0.72, 1.30]
+
+outline_enabled = false
+emissive_enabled = false
+
+texture_hashes = [0xA7A7FDD755E65F74, 0xA7A7E3788A9A23D5, 0xA7A7259C54C6D687]

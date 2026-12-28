@@ -1,0 +1,74 @@
+# Brightness, light, fuzz, glass: wolfie_settings.hlsli
+
+[[submesh]]
+name = "wolfie_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "wolfie_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73818D045E304]
+
+[[submesh]]
+name = "wolfie_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A3E9E412B35F]
+
+[[submesh]]
+name = "wolfie_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79A3F964C7E0A]
+
+[[submesh]]
+name = "wolfie_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C922D9EACDA4]
+
+[[submesh]]
+name = "wolfie_glasses"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "wolfie_glasses.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7BA9CDFF7E15A]
+

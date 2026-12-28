@@ -1,0 +1,93 @@
+# rim_power is not a rim here: it is the number of the style. Brightness, light, glow: raven_team_leader_settings.hlsli
+
+[[submesh]]
+name = "rtl_face"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_face.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "rtl_body_raven"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E7BBF77CD346]
+
+[[submesh]]
+name = "rtl_armour_raven"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_armour.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79F4237C601F1, 0xA7A7424D8DE1514C]
+
+[[submesh]]
+name = "rtl_hood_raven"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E5375D560595, 0xA7A77F6E634B8874]
+
+[[submesh]]
+name = "rtl_body_cuddly"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A724D1DCAF9511]
+
+[[submesh]]
+name = "rtl_armour_cuddly"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_armour.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A758F805AFAABE, 0xA7A746CA3FBAFA4A]
+
+[[submesh]]
+name = "rtl_hood_cuddly"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "rtl_hood.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79F2469DC71FA, 0xA7A795B1C2C60F1C]
+

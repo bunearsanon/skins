@@ -1,0 +1,406 @@
+# rim_power is not a rim here: it is the number of what is worn, see hwh.hlsli. Brightness, light, glow: hwh_settings.hlsli
+# The Pack Leader (wolf): highwire.hlsli and highwire_settings.hlsli
+
+[[submesh]]
+name = "highwire_base"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_eyes.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "highwire_eyes"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_eyes.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7EC14C44E7AE5, 0xA7A798F9F7874113, 0xA7A7F154F8920B9E, 0xA7A794088B0C8844]
+
+[[submesh]]
+name = "highwire_face"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_face.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7298C305CCAD1, 0xA7A77B378C0A2582, 0xA7A77D2E1ACA9CC8, 0xA7A7E013E1F2B021]
+
+[[submesh]]
+name = "highwire_suit_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75AB73B8DFC1B, 0xA7A7A9B9A319ECEE]
+
+[[submesh]]
+name = "highwire_suit_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79D64E45EA570, 0xA7A77B06FC8463C8, 0xA7A75FD53B44B9F1, 0xA7A77C008A099956]
+
+[[submesh]]
+name = "highwire_suit_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73CB9D143CF65, 0xA7A7C9C60609DAF6, 0xA7A7A455552871DC, 0xA7A7AC78BAD2A13E]
+
+[[submesh]]
+name = "highwire_suit_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7400AE004CB2B, 0xA7A7541AA36AC48E, 0xA7A75E98DB43CB56, 0xA7A7FED8CE5AC258]
+
+[[submesh]]
+name = "highwire_suit_5"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_suit.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A791896623F250, 0xA7A726EFC47AFEBF]
+
+[[submesh]]
+name = "highwire_gear_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A766B9DE725142, 0xA7A7BAE7A0C4102E]
+
+[[submesh]]
+name = "highwire_gear_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CE7C0E088BAC, 0xA7A74509110393FD, 0xA7A7F7CD5DCF3D04, 0xA7A72CD992E30B97]
+
+[[submesh]]
+name = "highwire_gear_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F03FDF40A8CB, 0xA7A7D85F69CFCF78, 0xA7A7FBF487710058, 0xA7A7A9253A6B4728]
+
+[[submesh]]
+name = "highwire_gear_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7AC7A9CBA99EB, 0xA7A7BA28228A4C7E, 0xA7A7564FD4AB5E40, 0xA7A7055C12AB975E]
+
+[[submesh]]
+name = "highwire_gear_5"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A748FEFB6A80B4, 0xA7A78B0BDE019DAC]
+
+[[submesh]]
+name = "highwire_goggles_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_goggles.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76D8A5E81790B, 0xA7A7659D6EA864F8]
+
+[[submesh]]
+name = "highwire_goggles_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_goggles.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7AA9C0916E5AE, 0xA7A7CC2A4A12E277, 0xA7A7BC56F06F30B8, 0xA7A7FC1465D469A2]
+
+[[submesh]]
+name = "highwire_goggles_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_goggles.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F4184D955FF8, 0xA7A7DFD09F8345B3, 0xA7A74717C783892A, 0xA7A7D12ACE04CEC4]
+
+[[submesh]]
+name = "highwire_goggles_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_goggles.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A77505BA7E3EF5, 0xA7A746BBD2C9341E, 0xA7A7FF6DB24EBEFE, 0xA7A7758873C2E9FC]
+
+[[submesh]]
+name = "highwire_goggles_5"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hwh_goggles.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 5.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74FED2138A342, 0xA7A7D6BB688B8D5B]
+
+[[submesh]]
+name = "highwire_wolf_pouch"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_pouch.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A789070538FC75]
+
+[[submesh]]
+name = "highwire_wolf_body_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DB6D2410AC7C]
+
+[[submesh]]
+name = "highwire_wolf_head_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7070D87159EA6]
+
+[[submesh]]
+name = "highwire_wolf_collar_1"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_collar.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F151D6C34A2F, 0xA7A7CD0C46BDAC43]
+
+[[submesh]]
+name = "highwire_wolf_body_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7660A6FB320DE]
+
+[[submesh]]
+name = "highwire_wolf_head_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A733B75A84EC23]
+
+[[submesh]]
+name = "highwire_wolf_collar_2"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_collar.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FBA530757C01, 0xA7A7D8192CA07264]
+
+[[submesh]]
+name = "highwire_wolf_body_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79D168F0BD228]
+
+[[submesh]]
+name = "highwire_wolf_head_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CE6637CF90D7]
+
+[[submesh]]
+name = "highwire_wolf_collar_3"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_collar.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 3.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75CB796093724, 0xA7A75CABC0A08E27]
+
+[[submesh]]
+name = "highwire_wolf_body_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E5241158172B]
+
+[[submesh]]
+name = "highwire_wolf_head_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7EC795B5CE4F2]
+
+[[submesh]]
+name = "highwire_wolf_collar_4"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "hw_collar.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 4.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FB14F1F5B4D3, 0xA7A7FCD833357408]
+

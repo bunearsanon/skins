@@ -1,0 +1,29 @@
+[[submesh]]
+name = "nanachi_zy0n7"
+profile_id = "auto"
+texture_hashes = [0xA7A71434D4C3C0D7, 0xA7A79929CCE55E2C, 0xA7A74952D7CCFEB0, 0xA7A7CC523420E02B, 0xA7A7FB82BE326350, 0xA7A76AB39A7B8762, 0xA7A7CC9232A21DB4, 0xA7A777028E18098D, 0xA7A777E51936FED7, 0xA7A75AFDBA49DA61, 0xA7A74E9491C4741D]
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.13
+shadow_tint = [0.80, 0.74, 0.82]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.88
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.90, 0.82, 0.76]
+rim_power = 4.6
+rim_intensity = 0.18
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.70, 0.55, 1.15]

@@ -1,0 +1,86 @@
+# Brightness, glow, light, rim, highlights: fnn_settings.hlsli
+
+[[submesh]]
+name = "fortnite_n_base"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "fortnite_n_head_animated"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74F620E36816D]
+
+[[submesh]]
+name = "fortnite_n_head_static"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73CFBAD91822F]
+
+[[submesh]]
+name = "fortnite_n_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7435B010D3DA7]
+
+[[submesh]]
+name = "fortnite_n_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7554A16A26BC1]
+
+[[submesh]]
+name = "fortnite_n_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B2CDE8EED7B8]
+
+[[submesh]]
+name = "fortnite_n_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "nn_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78799538B0399]
+

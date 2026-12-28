@@ -1,0 +1,98 @@
+# Brightness, light, squares: catrin_settings.hlsli
+
+[[submesh]]
+name = "catrin_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "catrin_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76D26187D6FD5]
+
+[[submesh]]
+name = "catrin_jacket"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79694894A4AC0]
+
+[[submesh]]
+name = "catrin_body"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A768706B7133CC]
+
+[[submesh]]
+name = "catrin_shoes"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E0FFC8724829]
+
+[[submesh]]
+name = "catrin_glow_off"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_body.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CF9BB46B3EA1]
+
+[[submesh]]
+name = "catrin_glow_on"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_glow.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76E939980687D]
+
+[[submesh]]
+name = "catrin_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "cg_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C304B967AD85]
+

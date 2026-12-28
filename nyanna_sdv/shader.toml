@@ -1,0 +1,30 @@
+[[submesh]]
+name = "nyanna_sdv"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.13
+shadow_tint = [0.74, 0.76, 0.86]
+lit_plateau = 1.10
+shadow_floor = 0.58
+flatness = 0.90
+pbr_blend = 0.0
+
+# Black clothes against the night.
+rim_enabled = true
+rim_color = [0.80, 0.78, 0.74]
+rim_power = 4.4
+rim_intensity = 0.20
+rim_light_mask = 0.70
+
+outline_enabled = false
+emissive_enabled = false
+
+custom_hlsl = "toon_smooth_rim_glow.hlsl"
+matcap_tint = [0.50, 0.78, 1.25]
+
+texture_hash = "auto"

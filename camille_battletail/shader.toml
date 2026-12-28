@@ -1,0 +1,74 @@
+# Brightness, light, fur edge, eyes: battletail_settings.hlsli
+
+[[submesh]]
+name = "camille_battletail_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_creature.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "camille_battletail_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_creature.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C25F0F4B5BDB]
+
+[[submesh]]
+name = "camille_battletail_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_creature.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B6769EA8CB89]
+
+[[submesh]]
+name = "camille_battletail_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7FC2FA9AC1AE9]
+
+[[submesh]]
+name = "camille_battletail_tie"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_tie.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A078B4D5A2F3]
+
+[[submesh]]
+name = "camille_battletail_earrings"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "bt_earrings.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A704F3CB34BBF2]
+

@@ -1,0 +1,151 @@
+[[submesh]]
+name = "dotflare_ralsei"
+profile_id = "auto"
+priority = 20
+enabled = true
+texture_hash = "auto"
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.70, 0.74, 0.90]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.62
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.30, 0.78, 0.95]
+rim_power = 4.2
+rim_intensity = 0.46
+rim_light_mask = 0.60
+
+outline_enabled = false
+emissive_enabled = false
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "dotflare_ralsei_light"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7EFEB420A382C, 0xA7A709F722C0AD2F]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.70, 0.74, 0.90]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.85
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.62, 0.86, 1.00]
+rim_power = 4.2
+rim_intensity = 0.18
+rim_light_mask = 0.60
+
+outline_enabled = false
+emissive_enabled = false
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "dotflare_ralsei_dork"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7D39D29653557, 0xA7A75C85915D66D4]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.70, 0.74, 0.90]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.85
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.62, 0.86, 1.00]
+rim_power = 4.2
+rim_intensity = 0.18
+rim_light_mask = 0.60
+
+outline_enabled = false
+emissive_enabled = false
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "dotflare_ralsei_dark"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A710790CFEC634, 0xA7A7A847B74D2E57]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.70, 0.74, 0.90]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.85
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.28, 0.62, 1.00]
+rim_power = 4.2
+rim_intensity = 0.34
+rim_light_mask = 0.60
+
+outline_enabled = false
+emissive_enabled = true
+emissive_color = [1.0, 1.0, 1.0]
+emissive_intensity = 0.55
+emissive_threshold = 0.62
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+[[submesh]]
+name = "dotflare_ralsei_shadow"
+profile_id = "auto"
+priority = 30
+enabled = true
+texture_hashes = [0xA7A7B7C32E3381C0, 0xA7A7084C3F9CF142]
+
+toon_enabled = true
+ramp = "ramp.png"
+shadow_threshold = 0.34
+shadow_smoothness = 0.12
+shadow_tint = [0.70, 0.74, 0.90]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.90
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [0.20, 0.36, 0.80]
+rim_power = 4.2
+rim_intensity = 0.07
+rim_light_mask = 0.60
+
+outline_enabled = false
+emissive_enabled = true
+emissive_color = [1.0, 1.0, 1.0]
+emissive_intensity = 0.80
+emissive_threshold = 0.62
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+

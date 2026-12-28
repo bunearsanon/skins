@@ -1,0 +1,87 @@
+# Brightness, shade, outline, highlights, glow and beat: teto_settings.hlsli
+# The two of the style come first: they tell the others in the same frame whether to glow.
+
+[[submesh]]
+name = "kasane_teto_reactive"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_reactive.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7CB5BC9D04D6E]
+
+[[submesh]]
+name = "kasane_teto_calm"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_calm.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A74F39E227160A]
+
+[[submesh]]
+name = "kasane_teto_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "kasane_teto_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A793ABEFB34647]
+
+[[submesh]]
+name = "kasane_teto_top"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_top.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E20ECBE2A73D]
+
+[[submesh]]
+name = "kasane_teto_skirt"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_skirt.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7A186DDC680DC]
+
+[[submesh]]
+name = "kasane_teto_legs"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kt_legs.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A716951AE076F4]
+

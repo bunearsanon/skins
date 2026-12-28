@@ -1,0 +1,48 @@
+# Stylized Noelle Holiday — Plug-and-Play Custom Toon Material Profile (v2.0.7)
+# Auto-discovered by larp (`LARP_CUSTOM_MATERIALS=1`) from:
+#   <exe_dir>/mods/stream/avatars/noelle/shader.toml
+#
+# Uses auto-allocated `profile_id = "auto"` (pinned IDs 1=Fizzarolli & 2=Akittu register first)
+# and `texture_hash = "auto"` (`synth_tex_hash("noelle") = 0xA7A76446C9068B06`, zero hardcoded ttdb_offsets!).
+
+[[submesh]]
+name = "noelle"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+# Soft 2-step lilToon cel-shading matching Noelle's Face 1.mat / Shirt.mat / HairBack 1.mat
+# (_ShadowBorder = 0.50, _ShadowBlur = 0.10, _ShadowColor = [0.82, 0.76, 0.85] cozy pastel-lilac shadow)
+toon_enabled = true
+ramp = "noelle_ramp.png"
+shadow_threshold = 0.42
+shadow_smoothness = 0.12
+shadow_tint = [0.82, 0.76, 0.85]
+lit_plateau = 1.08
+shadow_floor = 0.58
+flatness = 0.90
+pbr_blend = 0.0
+
+# Warm rose-gold rim lighting matching lilToon _RimColor = [0.66, 0.50, 0.48] so golden hair & knit sweater pop cleanly
+rim_enabled = true
+rim_color = [0.95, 0.80, 0.74]
+rim_power = 3.8
+rim_intensity = 0.24
+rim_light_mask = 0.72
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+# Subtle soft charcoal ink silhouette outline for clean stylized Deltarune/anime readability
+outline_enabled = true
+outline_color = [0.16, 0.12, 0.14]
+outline_width_px = 1.2
+outline_depth_bias = 0.015
+outline_max_dist = 35.0
+outline_hull = false
+
+# Warm daylight/festive palette has no emissive glow
+emissive_enabled = false
+
+# Plug-and-play synthetic TTDB draw-call matching (`synth_tex_hash("noelle") = 0xA7A76446C9068B06`)
+texture_hash = "auto"

@@ -1,0 +1,74 @@
+# Brightness, light, fuzz, film of the lenses: metalhead_settings.hlsli
+
+[[submesh]]
+name = "metalhead_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "metalhead_fur"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B6F48203C5D1]
+
+[[submesh]]
+name = "metalhead_gear"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78A74A642DDB6]
+
+[[submesh]]
+name = "metalhead_hat"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DC520F519698]
+
+[[submesh]]
+name = "metalhead_collar"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7F5841F14E4DD]
+
+[[submesh]]
+name = "metalhead_tail"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "mt_tail.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B92053D085CD]
+

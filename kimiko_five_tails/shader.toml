@@ -1,0 +1,50 @@
+# Brightness, light, fuzz, shine: kimiko_settings.hlsli
+
+[[submesh]]
+name = "kimiko_head"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kimiko_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "kimiko_hair"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kimiko_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A75B8F73882B9B]
+
+[[submesh]]
+name = "kimiko_upper"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kimiko_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7C7D2B5CA95A9]
+
+[[submesh]]
+name = "kimiko_lower"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "kimiko_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7708FD8CD77E1]
+

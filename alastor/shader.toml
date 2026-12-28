@@ -1,0 +1,146 @@
+# rim_power is not a rim here: 1 is the style Alastor, 2 Demon Form (alastor.hlsli).
+# Brightness, shade, outline, the green light: alastor_settings.hlsli
+
+[[submesh]]
+name = "alastor_base"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hash = "auto"
+
+[[submesh]]
+name = "alastor_head_alastor"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7B8B2541374D8]
+
+[[submesh]]
+name = "alastor_hair_alastor"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A710FB3F33760D]
+
+[[submesh]]
+name = "alastor_upper_alastor"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7613D10944396]
+
+[[submesh]]
+name = "alastor_lower_alastor"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78E9C0EA2F26D]
+
+[[submesh]]
+name = "alastor_head_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_head.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7E5370A65E904]
+
+[[submesh]]
+name = "alastor_hair_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A78631270490B9]
+
+[[submesh]]
+name = "alastor_upper_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_upper.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A79376B64FE323]
+
+[[submesh]]
+name = "alastor_lower_demon"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_lower.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7BA8148EDD130]
+
+[[submesh]]
+name = "alastor_tentacles"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7DA303F4413C5]
+
+[[submesh]]
+name = "alastor_monocle"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "al_hair.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7204E9DF3569B]
+
