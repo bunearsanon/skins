@@ -67,8 +67,8 @@
       "message": "Initial default skinpack release."
     },
     "kimiko_five_tails": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "added support for accessories but hats have some clipping still cuz im lazy"
     },
     "kinger": {
       "version": "1",
