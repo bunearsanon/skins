@@ -4,7 +4,8 @@ Requires [Werry's Skin Swapper](https://git.gtahub.st/werry/skin-swapper#install
 
 ## Install
 
-- **Easy way:** download the **updater** from the [releases](https://git.gtahub.st/werry/skin-swapper/releases), put it in the folder that holds your runner's `.exe`, and run `sync-skins.bat` (Windows) or `sync-skins.sh` (Linux). Run it again anytime to get new or updated skins.
+- **Easiest way**: Install the mod, it comes with an autoupdater built in from within the interface.
+- **Less easy way:** download the **updater** from the [releases](https://git.gtahub.st/werry/skin-swapper/releases), put it in the folder that holds your runner's `.exe`, and run `sync-skins.bat` (Windows) or `sync-skins.sh` (Linux). Run it again anytime to get new or updated skins.
 - **Manual way:** open a terminal in the folder that holds your runner's `.exe` and run:
   ```sh
   git clone https://github.com/bunearsanon/skins.git mods/stream/avatars/default-skins
