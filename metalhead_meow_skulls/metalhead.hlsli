@@ -7,8 +7,8 @@
 #include "metalhead_settings.hlsli"
 
 // ---- texture code -------------------------------------------------------------------------------------------------
-// Metalness and roughness live in `*_mat_dtex.txt` (read via `cm_metalness` / `cm_roughness`).
-// Lenses are pure green, the brightness is their relief. Glossy ink is pure grey, see `mt_ink`.
+// Clean sRGB diffuse textures + linear UNORM `*_mat_dtex.txt` (read via `cm_metalness` / `cm_roughness`).
+// Sunglasses lenses are the only red surface on `hat` (see `mt_hat.hlsl`). Glossy ink is pure grey, see `mt_ink`.
 
 float mt_power(float x, float e)
 {

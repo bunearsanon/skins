@@ -117,3 +117,29 @@ outline_enabled = false
 emissive_enabled = false
 texture_hashes = [0xA7A7673B2BA94C9B, 0xA7A74F282285AB51]
 
+[[submesh]]
+name = "sunspot_fire_sun"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_fire.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 1.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A7051A99A6AC97]
+
+[[submesh]]
+name = "sunspot_fire_cold"
+profile_id = "auto"
+priority = 20
+enabled = true
+custom_hlsl = "sunspot_fire.hlsl"
+toon_enabled = false
+rim_enabled = false
+rim_power = 2.0
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A76A7BBED4CF1F]
+

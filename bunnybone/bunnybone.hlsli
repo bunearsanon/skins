@@ -14,9 +14,8 @@ void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 // ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
 // Blue up to PLAIN: a colour, stored as PLAIN * srgb, with relief, cavities and glow in it.
 // Blue at 1: her smoky body. Red and green are the smoke's density at two moments three seconds apart.
-// On the head, more blue than red is silver (the ear rings), SILVER is how much more.
+// Silver (the ear rings on the head) lives in `material_dtex.txt` (read via `cm_metalness`).
 static const float BB_PLAIN = 0.72;
-static const float BB_SILVER = 1.9;
 
 struct BbTexel
 {

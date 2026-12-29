@@ -1,5 +1,5 @@
 // The materials of the pack `fortnite_uzi`. Lights hang on the camera, see smooth_light.hlsli.
-// Texture code (prepare.py): a green cast is metal. On the head a violet cast glows.
+// Texture code (prepare.py): metal and roughness live in `*_mat_dtex.txt`. On the head a violet cast glows.
 #include "smooth_light.hlsli"
 #include "fnuzi_settings.hlsli"
 

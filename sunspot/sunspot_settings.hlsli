@@ -16,4 +16,9 @@ static const float SUNSPOT_LIGHT = 1.0;
 static const float SUNSPOT_GLOW = 1.0;
 static const float SUNSPOT_ICE = 1.0;
 
+// Hand fire (Sunspot) and hand frost (Cold Fusion) VFX: brightness, animation speed, and soft bloom halo.
+static const float SUNSPOT_FIRE_GLOW = 1.0;
+static const float SUNSPOT_FIRE_SPEED = 1.0;
+static const float SUNSPOT_FIRE_HALO = 0.55;
+
 #endif

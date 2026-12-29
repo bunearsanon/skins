@@ -1,6 +1,176 @@
 {
+  "schema_version": 2,
+  "title": "Werry's Default Skins",
   "name": "WSS Default Skinpack",
+  "description": "Official default skin packs for Werry's Skin Swapper.",
   "update_url": "https://raw.githubusercontent.com/bunearsanon/skins/main/manifest.json",
+  "default_repo": "https://github.com/bunearsanon/skins.git",
+  "default_branch": "main",
+  "catalog": [
+    {
+      "id": "default-sample",
+      "name": "Werry's Default sample pack",
+      "kind": "sparse",
+      "version": "1",
+      "skin_count": 1,
+      "author": "werry",
+      "description": "Starter sample pack with Nanachi (by Zy0n7).",
+      "changelog": "Initial sparse category pack.",
+      "default_checked": true,
+      "tags": [
+        "sample",
+        "default"
+      ],
+      "paths": [
+        "nanachi_zy0n7"
+      ],
+      "slugs": [
+        "nanachi_zy0n7"
+      ]
+    },
+    {
+      "id": "fortnite",
+      "name": "Werry's Fortnite pack",
+      "kind": "sparse",
+      "version": "2",
+      "skin_count": 28,
+      "author": "werry",
+      "description": "Fortnite character ports (including Fortnite N and Uzi) plus Laughy Llama.",
+      "changelog": "Updated Kimiko Five-Tails, Metalhead Meow Skulls, Meow Skulls, Fortnite N, Bunnybone, Fortnite Uzi, and Sunspot.",
+      "default_checked": false,
+      "tags": [
+        "fortnite"
+      ],
+      "paths": [
+        "alastor",
+        "bunnybone",
+        "camille_battletail",
+        "catrin_glitch",
+        "decora_ironmouse",
+        "fortnite_n",
+        "fortnite_uzi",
+        "highwire",
+        "ironmouse",
+        "kasane_teto",
+        "kawaii_team_leader",
+        "kimiko_five_tails",
+        "laughy_llama",
+        "meow_skulls",
+        "metalhead_meow_skulls",
+        "monika",
+        "natsuki",
+        "neko",
+        "perlica",
+        "raven_team_leader",
+        "rosie",
+        "sayori",
+        "spice",
+        "sugar",
+        "sunspot",
+        "veiled_glitch",
+        "wolfie",
+        "yuri"
+      ],
+      "slugs": [
+        "alastor",
+        "bunnybone",
+        "camille_battletail",
+        "catrin_glitch",
+        "decora_ironmouse",
+        "fortnite_n",
+        "fortnite_uzi",
+        "highwire",
+        "ironmouse",
+        "kasane_teto",
+        "kawaii_team_leader",
+        "kimiko_five_tails",
+        "laughy_llama",
+        "meow_skulls",
+        "metalhead_meow_skulls",
+        "monika",
+        "natsuki",
+        "neko",
+        "perlica",
+        "raven_team_leader",
+        "rosie",
+        "sayori",
+        "spice",
+        "sugar",
+        "sunspot",
+        "veiled_glitch",
+        "wolfie",
+        "yuri"
+      ]
+    },
+    {
+      "id": "anthros",
+      "name": "Werry's Anthros pack",
+      "kind": "sparse",
+      "version": "2",
+      "skin_count": 8,
+      "author": "werry",
+      "description": "Anthro character ports: Selkie, Renamon, Rals, Dotflare Ralsei, Stylized Noelle, Doomer Bun, Akittu's Expie, and Umbra.",
+      "changelog": "Updated Stylized Noelle author credit to Sifstellation.",
+      "default_checked": false,
+      "tags": [
+        "anthros"
+      ],
+      "paths": [
+        "akittu",
+        "doomerbun",
+        "dotflare_ralsei",
+        "noelle",
+        "ralsei",
+        "renamon",
+        "selkie",
+        "umbra_kainet"
+      ],
+      "slugs": [
+        "akittu",
+        "doomerbun",
+        "dotflare_ralsei",
+        "noelle",
+        "ralsei",
+        "renamon",
+        "selkie",
+        "umbra_kainet"
+      ]
+    },
+    {
+      "id": "variety",
+      "name": "Werry's Variety pack",
+      "kind": "sparse",
+      "version": "1",
+      "skin_count": 8,
+      "author": "werry",
+      "description": "Non-Fortnite TADC and Murder Drones ports plus Reg.",
+      "changelog": "Initial sparse category pack.",
+      "default_checked": false,
+      "tags": [
+        "variety"
+      ],
+      "paths": [
+        "caine",
+        "jax_nytte",
+        "kinger",
+        "nyanna_n",
+        "nyanna_sdv",
+        "nyanna_uzi",
+        "pomni",
+        "reg"
+      ],
+      "slugs": [
+        "caine",
+        "jax_nytte",
+        "kinger",
+        "nyanna_n",
+        "nyanna_sdv",
+        "nyanna_uzi",
+        "pomni",
+        "reg"
+      ]
+    }
+  ],
   "packs": {
     "akittu": {
       "version": "1",
@@ -11,8 +181,8 @@
       "message": "Initial default skinpack release."
     },
     "bunnybone": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Fixed materials - make sure the plugin is up to date"
     },
     "caine": {
       "version": "1",
@@ -39,12 +209,12 @@
       "message": "Initial default skinpack release."
     },
     "fortnite_n": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Fixed materials - make sure the plugin is up to date"
     },
     "fortnite_uzi": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Fixed materials - make sure the plugin is up to date"
     },
     "highwire": {
       "version": "2",
@@ -67,8 +237,8 @@
       "message": "Initial default skinpack release."
     },
     "kimiko_five_tails": {
-      "version": "3",
-      "message": "Fixes for specular materials when toon lighting is disabled, plus raised mask & cap hair fit - Update the main mod before downloading"
+      "version": "4",
+      "message": "Fixed clipping, and more accessories are supported now (masks, visors...) - make sure the plugin is up to date"
     },
     "kinger": {
       "version": "1",
@@ -79,12 +249,12 @@
       "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
     },
     "meow_skulls": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Fixed eye animations"
     },
     "metalhead_meow_skulls": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Fixed materials & eye animations - make sure the plugin is up to date"
     },
     "monika": {
       "version": "1",
@@ -103,8 +273,8 @@
       "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
     },
     "noelle": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated author credit to Sifstellation"
     },
     "nyanna_n": {
       "version": "1",
@@ -163,8 +333,8 @@
       "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
     },
     "sunspot": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Added hand fire and frost effects (v2) - make sure the plugin is up to date"
     },
     "umbra_kainet": {
       "version": "1",

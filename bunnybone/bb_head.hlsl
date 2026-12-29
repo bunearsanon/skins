@@ -16,7 +16,11 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
     BbView w = bb_view(tid.xy, sceneD);
     float3 s = sl_to_stored(t.base);
     float3 c = bb_cloth(t.base, w, 0.3, 0.82);
+#ifdef CM_HAS_MATERIAL
+    float silver = smoothstep(0.30, 0.65, cm_metalness(tid.xy)) * (1.0 - t.smoke);
+#else
     float silver = smoothstep(0.02, 0.10, stored.b - stored.r) * (1.0 - t.smoke);
+#endif
     float3 rings = bb_metal(t.base.rrr, w);
     c = lerp(c, rings, silver);
     // Nothing else on the head is this orange. It shines by itself, `EmissiveFresnelPower` 5 darkens the border.

@@ -9,6 +9,8 @@ local OVER_EAR_JASON, OVER_EAR_LUCIA = 0x4EE0229D, 0x720B787B
 
 -- The bones of the pack that hats and headphones need (`pipeline/blender/headwear.py`, which prints these numbers).
 -- Hair above the rim of a hat, and what a helmet covers besides: shrunk to a point it lies inside the skull.
+-- Open-top visors use a 3D Biharmonic hair morph (`ctx.morphs["script.visor_fit"] = 1`, baked by `headwear.py drape`)
+-- instead of radial bone-shrinking so her top hair stays lush and her back hair flows smoothly under the visor strap.
 local CROWN = { scale = 0.01, offset = { 0.07, 0.01, 0.055 } }
 local NAPE = { scale = 0.01, offset = { -0.07, 0.01, 0.055 } }
 -- Short hair for where a hat leaves the skull bare: the opening of a cap worn backwards, the middle of a visor.
@@ -96,6 +98,12 @@ local CROWN_BANDANAS = {
 	[0xB129AF81] = true, [0xC7363498] = true, [0xCA65E545] = true, [0xD51BD063] = true, [0xE29AEB61] = true,
 	[0xE40E1545] = true,
 }
+-- Known open-top sun visor items (fallback for older plugins; current plugin also sets `worn.hats.style == "visor"` for all `hatvisor_*` models).
+local VISORS = {
+	[0x24C0A1A0] = true, [0x365B44D5] = true, [0x4B3E6E9B] = true, [0x73C480D1] = true, [0x94A98158] = true,
+	[0xA76826D5] = true, [0xB83F4883] = true, [0xCA04EC0E] = true, [0xDA7F0D1E] = true, [0xE707E756] = true,
+	[0xEB02335A] = true,
+}
 -- What opens the mouth would push the chin through the cloth: shut while the lower face is covered.
 local MOUTH = {
 	"vrc.v_aa", "vrc.v_ch", "vrc.v_dd", "vrc.v_e", "vrc.v_ff", "vrc.v_ih", "vrc.v_kk", "vrc.v_nn", "vrc.v_oh", "vrc.v_ou", "vrc.v_pp",
@@ -109,13 +117,20 @@ function on_accessories(ctx)
 	local skull = if lucia then SKULL_LUCIA else SKULL_JASON
 
 	-- Hats sit low and press the hair flat; the upright ears and their tufts come out through them.
+	-- Open-top sun visors keep her pink top hair full and drape the hair smoothly under the 360-deg visor band via `script.visor_fit`
+	-- (`headwear.py drape`), while keeping `SHORT_HAIR` on so the temple gap near the ears stays covered.
 	if worn.hats then
 		draw.hats = skull
-		ctx.bones.EarRig_R_Lobe = CROWN
 		ctx.bones.MH_L_JawFlexIn = FRINGE
 		ctx.bones.PH_Head = SHORT_HAIR
-		if worn.hats.variant == CAP_BACKWARDS then
-			ctx.bones.EarRig_L_Lobe = NAPE
+		local visor = worn.hats.style == "visor" or VISORS[worn.hats.item] == true
+		if visor then
+			ctx.morphs["script.visor_fit"] = 1
+		else
+			ctx.bones.EarRig_R_Lobe = CROWN
+			if worn.hats.variant == CAP_BACKWARDS then
+				ctx.bones.EarRig_L_Lobe = NAPE
+			end
 		end
 	end
 	if worn.helmets then
@@ -169,8 +184,10 @@ function on_accessories(ctx)
 		else
 			draw.facewear = "vanilla" -- pulled down around the neck
 		end
-		if mask.raised or ski then
+		if mask.raised or ski or mask.kind == "masks" then
 			ctx.bones.PH_Headphone = CHEEKS
+		end
+		if mask.raised or ski then
 			ctx.bones.PH_ScubaMask = COLLAR
 		end
 		if ski or crown then

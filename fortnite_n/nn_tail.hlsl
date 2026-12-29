@@ -34,7 +34,11 @@ void main(uint3 tid : SV_DispatchThreadID)
     float wet = nn_wet(stored);
     float3 s = stored;
     s.b = min(s.b, max(s.r, s.g)); // on the way to the vial's edge the blue of the code is no paint
-    float metal = smoothstep(0.035, 0.09, s.g - s.r);
+#ifdef CM_HAS_MATERIAL
+    float metal = smoothstep(0.30, 0.65, cm_metalness(tid.xy)) * (1.0 - wet);
+#else
+    float metal = smoothstep(0.035, 0.09, s.g - s.r) * (1.0 - wet);
+#endif
     float shine = smoothstep(0.30, 0.45, s.r - s.b) * smoothstep(0.55, 0.75, s.r); // strip on the blade
     s.g = min(s.g, s.r);
     s = lerp(s.ggg, s, smoothstep(0.24, 0.36, s.g)); // black rubber

@@ -1,6 +1,6 @@
 // The materials of the pack `fortnite_n`. Lights hang on the camera, see smooth_light.hlsli. What a surface does with the view angle
 // (fur, metal, hair, lamps, liquid) follows the compiled shaders of M_FlipbookFaceParent_SandedFerry and MI_HairParent_2023.
-// Texture code (prepare.py): a green cast is metal, a blue cast a lamp, a slight violet cast on black leather. On the head yellow glows.
+// Texture code (prepare.py): metal and leather roughness live in `*_mat_dtex.txt`; a blue cast is a lamp. On the head yellow glows.
 #include "smooth_light.hlsli"
 #include "fnn_settings.hlsli"
 
