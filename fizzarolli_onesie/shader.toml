@@ -1,0 +1,41 @@
+# Fizzarolli (Asmodeus Onesie) toon material. Same tuning as before v4; only the light of the glowing parts is
+# white now, as their colours are in the texture.
+[[submesh]]
+name = "fizzarolli_onesie"
+profile_id = "auto"
+priority = 20
+enabled = true
+
+# The avatar's own ramp: a broad flat lit side and a lavender shadow.
+toon_enabled = true
+ramp = "ShadowRampRealisticSoft.png"
+shadow_threshold = 0.36
+shadow_smoothness = 0.06
+shadow_tint = [0.66, 0.63, 0.78]
+lit_plateau = 1.18
+shadow_floor = 0.55
+flatness = 0.95
+pbr_blend = 0.0
+
+rim_enabled = true
+rim_color = [1.0, 0.97, 0.92]
+rim_power = 5.5
+rim_intensity = 0.16
+rim_light_mask = 0.80
+
+# The built-in look with a rim that does not fall apart into triangles up close
+custom_hlsl = "toon_smooth_rim.hlsl"
+
+outline_enabled = true
+outline_color = [0.04, 0.03, 0.06]
+outline_width_px = 1.6
+outline_depth_bias = 0.015
+outline_max_dist = 35.0
+outline_hull = false
+
+emissive_enabled = true
+emissive_color = [1.0, 1.0, 1.0]
+emissive_intensity = 0.25
+emissive_threshold = 0.62
+
+texture_hash = "auto"

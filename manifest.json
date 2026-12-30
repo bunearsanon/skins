@@ -106,11 +106,11 @@
       "id": "anthros",
       "name": "Werry's Anthros pack",
       "kind": "sparse",
-      "version": "3",
+      "version": "4",
       "skin_count": 8,
       "author": "werry",
       "description": "Anthro character ports: Selkie, Renamon, Rals, Dotflare Ralsei, Stylized Noelle, Doomer Bun, Akittu's Expie, and Umbra.",
-      "changelog": "Fixed Selkie eye animations and refreshed all 8 avatar thumbnails.",
+      "changelog": "Reworked Selkie eye animations.",
       "default_checked": false,
       "tags": [
         "anthros"
@@ -140,17 +140,18 @@
       "id": "variety",
       "name": "Werry's Variety pack",
       "kind": "sparse",
-      "version": "2",
-      "skin_count": 8,
+      "version": "3",
+      "skin_count": 9,
       "author": "werry",
-      "description": "Non-Fortnite TADC and Murder Drones ports plus Reg.",
-      "changelog": "Refreshed all 8 avatar thumbnails.",
+      "description": "Non-Fortnite TADC and Murder Drones ports plus Reg and Fizzarolli (Asmodeus Onesie).",
+      "changelog": "Added Fizzarolli (Asmodeus Onesie) and fixed Nyanna Uzi thumbnail.",
       "default_checked": false,
       "tags": [
         "variety"
       ],
       "paths": [
         "caine",
+        "fizzarolli_onesie",
         "jax_nytte",
         "kinger",
         "nyanna_n",
@@ -161,6 +162,7 @@
       ],
       "slugs": [
         "caine",
+        "fizzarolli_onesie",
         "jax_nytte",
         "kinger",
         "nyanna_n",
@@ -207,6 +209,10 @@
     "dotflare_ralsei": {
       "version": "2",
       "message": "Updated avatar thumbnail"
+    },
+    "fizzarolli_onesie": {
+      "version": "1",
+      "message": "Added Fizzarolli (Asmodeus Onesie) with facial expressions, flowy tail/hair/horn physics, and smooth toon shading."
     },
     "fortnite_n": {
       "version": "4",
@@ -285,8 +291,8 @@
       "message": "Updated avatar thumbnail"
     },
     "nyanna_uzi": {
-      "version": "2",
-      "message": "Updated avatar thumbnail"
+      "version": "3",
+      "message": "Fixed avatar thumbnail."
     },
     "perlica": {
       "version": "2",
@@ -321,8 +327,8 @@
       "message": "Updated avatar thumbnail"
     },
     "selkie": {
-      "version": "2",
-      "message": "Fixed eye animations"
+      "version": "3",
+      "message": "Reworked eye animations so pupils center cleanly and stay hidden during blinks and expressions."
     },
     "spice": {
       "version": "3",

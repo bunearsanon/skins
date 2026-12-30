@@ -38,23 +38,35 @@ local PATTERN_X = { 0.42, 0.0, -0.38, 0.0, 0.34, -0.30, 0.0 }
 local PATTERN_Y = { 0.08, 0.0, 0.05, -0.10, 0.0, 0.06, 0.0 }
 local PATTERN_DT = { 2.4, 3.2, 2.1, 3.8, 1.9, 2.7, 3.5 }
 
-local function eyes_covered(ctx)
+-- Snap binary sprite eye-expression cards to 0 or 1 so intermediate weights (~0.28..0.51)
+-- never retract the dynamic pupils behind the white sclera before the expression card emerges.
+local function snap_eye_cards(ctx)
+	local covered = false
 	for _, name in BOTH_EYE_EXPRESSIONS do
 		local h = ctx.held[name]
 		if h and h > 0.05 then
-			return true
-		end
-		local w = ctx.weights[name]
-		if w and w > 0.25 then
-			return true
+			ctx.weights[name] = 1
+			ctx.ease[name] = math.huge
+			covered = true
+		else
+			local w = ctx.weights[name]
+			if w ~= nil then
+				if w >= 0.45 then
+					ctx.weights[name] = 1
+					covered = true
+				else
+					ctx.weights[name] = 0
+				end
+				ctx.ease[name] = math.huge
+			end
 		end
 	end
-	return false
+	return covered
 end
 
 function on_face(ctx)
 	local x, y = 0, 0
-	if not eyes_covered(ctx) then
+	if not snap_eye_cards(ctx) then
 		if ctx.gaze_x ~= nil or ctx.gaze_y ~= nil then
 			x = math.clamp(ctx.gaze_x or 0, -1, 1)
 			y = math.clamp(ctx.gaze_y or 0, -1, 1)
@@ -78,8 +90,19 @@ function on_face(ctx)
 		y /= r
 	end
 
+	-- Selkie's blink is a binary sprite card: snap partial blink weights cleanly so lids never fight sclera/pupils.
+	local blink = math.clamp(ctx.blink or 0, 0, 1)
+	if blink >= 0.35 then
+		ctx.blink = 1
+		blink = 1
+	elseif blink > 0 then
+		ctx.blink = 0
+		blink = 0
+	end
+	ctx.ease.Blink = math.huge
+
 	-- Dampen gaze while eyelids close.
-	local open = 1 - math.clamp(ctx.blink or 0, 0, 1)
+	local open = 1 - blink
 	x *= open
 	y *= open
 
