@@ -5,7 +5,7 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread : SV_GroupIndex)
 {
-    float3 stored = bt_stored(tid.xy);
+    BtTexel t = bt_sample(tid.xy);
     sl_solve_camera(group.xy, thread, EnvState[19]);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
@@ -13,6 +13,6 @@ void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread
         return;
     }
     BtView w = bt_view(tid.xy, sceneD);
-    float3 c = bt_creature(stored, w);
+    float3 c = bt_creature(t, w);
     bt_write(tid.xy, c);
 }

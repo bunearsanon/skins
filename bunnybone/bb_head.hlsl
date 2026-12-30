@@ -5,22 +5,17 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread : SV_GroupIndex)
 {
-    float3 stored = bb_stored(tid.xy);
+    BbTexel t = bb_sample(tid.xy);
     sl_solve_camera(group.xy, thread, EnvState[19]);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
     {
         return;
     }
-    BbTexel t = bb_decode(stored);
     BbView w = bb_view(tid.xy, sceneD);
     float3 s = sl_to_stored(t.base);
     float3 c = bb_cloth(t.base, w, 0.3, 0.82);
-#ifdef CM_HAS_MATERIAL
-    float silver = smoothstep(0.30, 0.65, cm_metalness(tid.xy)) * (1.0 - t.smoke);
-#else
-    float silver = smoothstep(0.02, 0.10, stored.b - stored.r) * (1.0 - t.smoke);
-#endif
+    float silver = t.metal * (1.0 - t.smoke);
     float3 rings = bb_metal(t.base.rrr, w);
     c = lerp(c, rings, silver);
     // Nothing else on the head is this orange. It shines by itself, `EmissiveFresnelPower` 5 darkens the border.

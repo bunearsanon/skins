@@ -5,14 +5,13 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID, uint3 group : SV_GroupID, uint thread : SV_GroupIndex)
 {
-    float3 stored = bb_stored(tid.xy);
+    BbTexel t = bb_sample(tid.xy);
     sl_solve_camera(group.xy, thread, EnvState[19]);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
     {
         return;
     }
-    BbTexel t = bb_decode(stored);
     BbView w = bb_view(tid.xy, sceneD);
     float3 s = sl_to_stored(t.base);
     float sticker = smoothstep(0.25, 0.40, (max(s.r, max(s.g, s.b)) - min(s.r, min(s.g, s.b))) / max(max(s.r, max(s.g, s.b)), 0.05));

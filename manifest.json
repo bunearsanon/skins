@@ -33,12 +33,12 @@
       "id": "fortnite",
       "name": "Werry's Fortnite pack",
       "kind": "sparse",
-      "version": "3",
+      "version": "4",
       "skin_count": 28,
       "author": "werry",
       "cover": "https://raw.githubusercontent.com/bunearsanon/skins/main/covers/cover_fortnite.png",
       "description": "Fortnite character ports (including Fortnite N and Uzi) plus Laughy Llama.",
-      "changelog": "Updated Laughy Llama lighting and refreshed all 28 avatar thumbnails.",
+      "changelog": "Fixed materials (part 2) for Bunnybone, Camille (Battletail), and Sunspot.",
       "default_checked": false,
       "tags": [
         "fortnite"
@@ -187,16 +187,16 @@
       "message": "Updated avatar thumbnail"
     },
     "bunnybone": {
-      "version": "4",
-      "message": "Updated avatar thumbnail"
+      "version": "5",
+      "message": "Fixed materials (part 2)"
     },
     "caine": {
       "version": "2",
       "message": "Updated avatar thumbnail"
     },
     "camille_battletail": {
-      "version": "3",
-      "message": "Updated avatar thumbnail"
+      "version": "4",
+      "message": "Fixed materials (part 2)"
     },
     "catrin_glitch": {
       "version": "3",
@@ -343,8 +343,8 @@
       "message": "Updated avatar thumbnail"
     },
     "sunspot": {
-      "version": "4",
-      "message": "Updated avatar thumbnail"
+      "version": "5",
+      "message": "Fixed materials (part 2)"
     },
     "umbra_kainet": {
       "version": "2",

@@ -16,18 +16,14 @@ void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 #define SP_GLOW_FALLOFF 1.6
 #endif
 
-// ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Blue up to PLAIN: a plain colour, stored as PLAIN * srgb ^ CURVE, which leaves the dark ones enough steps.
-// Blue from FACE on: red and green are numbers of their own. Sunspot: red and green of the glow, FACE marks face and neck,
-// 1 spikes and fingers. Cold Fusion: red and green of the ice.
-static const float SP_PLAIN = 0.72;
-static const float SP_CURVE = 0.70;
-static const float SP_FACE = 0.87;
-
+// ---- material separation via *_mat_dtex.txt (GBuffer1 smoothness / GBuffer2 F0) -----------------------------------
+// Diffuse textures are 100% clean sRGB albedo (warm golden-orange glow on Sunspot, icy cyan-blue on Cold Fusion).
+// Special glow/ice regions are separated by roughness bands in *_mat_dtex.txt (R=metal, G=roughness):
+//   0.05 sun face/neck | 0.14 sun spikes/fingers & cold ice | >= 0.24 plain clothes/metal
 struct SpTexel
 {
-    float3 colour; // linear
-    float2 numbers; // linear
+    float3 colour; // linear albedo
+    float2 numbers; // linear R, G (emissive glow for Sunspot, ice colour for Cold Fusion)
     float special, face;
     float metal, rough;
 };
@@ -36,18 +32,19 @@ SpTexel sp_texel(uint2 px)
 {
     SpTexel t;
 #ifdef CM_HAS_MATERIAL
-    float3 stored = sl_to_stored(cm_base_color(px));
+    float3 base = cm_base_color(px);
     t.metal = smoothstep(0.35, 0.65, cm_metalness(px));
-    t.rough = cm_roughness(px);
+    float rawRough = cm_roughness(px);
 #else
-    float3 stored = sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
+    float3 base = SavedAlbedo.Load(int3(px, 0)).rgb;
     t.metal = 0.0;
-    t.rough = 0.7;
+    float rawRough = 0.7;
 #endif
-    t.special = smoothstep(0.76, 0.84, stored.b);
-    t.face = 1.0 - step(0.935, stored.b);
-    t.colour = sl_to_linear(pow(max(saturate(stored / SP_PLAIN), 1e-4), 1.0 / SP_CURVE));
-    t.numbers = sl_to_linear(stored).rg;
+    t.special = (1.0 - smoothstep(0.17, 0.22, rawRough)) * (1.0 - t.metal);
+    t.face = 1.0 - smoothstep(0.08, 0.11, rawRough);
+    t.rough = rawRough;
+    t.colour = base;
+    t.numbers = base.rg;
     return t;
 }
 

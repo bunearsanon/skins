@@ -4,13 +4,12 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID)
 {
-    float3 stored = bb_stored(tid.xy);
+    BbTexel t = bb_sample(tid.xy);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
     {
         return;
     }
-    BbTexel t = bb_decode(stored);
     BbView w = bb_view(tid.xy, sceneD);
     float3 s = sl_to_stored(t.base);
     float heart = smoothstep(-0.02, 0.06, s.b - s.g);

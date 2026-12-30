@@ -11,39 +11,33 @@ void cm_mark_glow(uint2 px, float share) {}
 void cm_mark_added_glow(uint2 px, float3 glow, float3 sum) {}
 #endif
 
-// ---- texture code, shared with prepare.py, which reads the numbers from here --------------------------------------
-// Blue up to PLAIN: a colour, stored as PLAIN * srgb, with relief, cavities and glow in it.
-// Blue at 1: her smoky body. Red and green are the smoke's density at two moments three seconds apart.
-// Silver (the ear rings on the head) lives in `material_dtex.txt` (read via `cm_metalness`).
-static const float BB_PLAIN = 0.72;
-
+// ---- material separation via *_mat_dtex.txt (GBuffer1 smoothness / GBuffer2 F0) -----------------------------------
+// Diffuse textures are 100% clean sRGB albedo (dark smoky brown-grey on smoke body, no BB_PLAIN compression).
+// Smoke body is marked by dielectric roughness=0.08 in *_mat_dtex.txt (all plain cloth/metal >= 0.24).
+// Silver (ear rings on the head) lives in `material_dtex.txt` (read via `cm_metalness`).
 struct BbTexel
 {
     float3 base;   // linear colour, as painted
     float2 clouds; // density of the smoke at the two moments
     float smoke;   // 1 on her body
+    float metal;   // 1 on silver ear rings
 };
 
 // Read this first, before the camera is solved: fetched after it, Proton's D3DCompile returned black (seen on Sugar).
-float3 bb_stored(uint2 px)
-{
-#ifdef CM_HAS_MATERIAL
-    return sl_to_stored(cm_base_color(px));
-#else
-    return sl_to_stored(SavedAlbedo.Load(int3(px, 0)).rgb);
-#endif
-}
-
-BbTexel bb_decode(float3 stored)
+BbTexel bb_sample(uint2 px)
 {
     BbTexel t;
-    t.smoke = smoothstep(0.76, 0.84, stored.b);
-    t.clouds = saturate(stored.rg);
-    float3 c = stored;
-    // Where filtering mixes smoke into a colour, blue is too high. Only teal and the star on her leg have more blue than this.
-    float most = max(1.12 * c.r, 1.05 * c.g);
-    c.b = lerp(min(c.b, most), c.b, smoothstep(0.08, 0.14, c.g - c.r));
-    t.base = sl_to_linear(saturate(c / BB_PLAIN));
+#ifdef CM_HAS_MATERIAL
+    t.base = cm_base_color(px);
+    t.metal = smoothstep(0.30, 0.65, cm_metalness(px));
+    t.smoke = (1.0 - smoothstep(0.12, 0.19, cm_roughness(px))) * (1.0 - t.metal);
+#else
+    t.base = SavedAlbedo.Load(int3(px, 0)).rgb;
+    t.metal = 0.0;
+    t.smoke = 0.0;
+#endif
+    float3 s = sl_to_stored(t.base);
+    t.clouds = saturate((s.rg - 0.10) / 0.16);
     return t;
 }
 

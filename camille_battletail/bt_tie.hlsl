@@ -4,13 +4,13 @@
 [numthreads(8, 8, 1)]
 void main(uint3 tid : SV_DispatchThreadID)
 {
-    float3 stored = bt_stored(tid.xy);
+    float3 base = bt_base(tid.xy);
     float sceneD;
     if (!cm_is_my_pixel(tid.xy, sceneD))
     {
         return;
     }
     BtView w = bt_view(tid.xy, sceneD);
-    float3 c = bt_silk(sl_to_linear(stored), w);
+    float3 c = bt_silk(base, w);
     bt_write(tid.xy, c);
 }
