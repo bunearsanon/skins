@@ -11,11 +11,11 @@
       "id": "default-sample",
       "name": "Werry's Default sample pack",
       "kind": "sparse",
-      "version": "1",
+      "version": "2",
       "skin_count": 1,
       "author": "werry",
       "description": "Starter sample pack with Nanachi (by Zy0n7).",
-      "changelog": "Initial sparse category pack.",
+      "changelog": "Refreshed avatar thumbnail.",
       "default_checked": true,
       "tags": [
         "sample",
@@ -32,11 +32,11 @@
       "id": "fortnite",
       "name": "Werry's Fortnite pack",
       "kind": "sparse",
-      "version": "2",
+      "version": "3",
       "skin_count": 28,
       "author": "werry",
       "description": "Fortnite character ports (including Fortnite N and Uzi) plus Laughy Llama.",
-      "changelog": "Updated Kimiko Five-Tails, Metalhead Meow Skulls, Meow Skulls, Fortnite N, Bunnybone, Fortnite Uzi, and Sunspot.",
+      "changelog": "Updated Laughy Llama lighting and refreshed all 28 avatar thumbnails.",
       "default_checked": false,
       "tags": [
         "fortnite"
@@ -106,11 +106,11 @@
       "id": "anthros",
       "name": "Werry's Anthros pack",
       "kind": "sparse",
-      "version": "2",
+      "version": "3",
       "skin_count": 8,
       "author": "werry",
       "description": "Anthro character ports: Selkie, Renamon, Rals, Dotflare Ralsei, Stylized Noelle, Doomer Bun, Akittu's Expie, and Umbra.",
-      "changelog": "Updated Stylized Noelle author credit to Sifstellation.",
+      "changelog": "Fixed Selkie eye animations and refreshed all 8 avatar thumbnails.",
       "default_checked": false,
       "tags": [
         "anthros"
@@ -140,11 +140,11 @@
       "id": "variety",
       "name": "Werry's Variety pack",
       "kind": "sparse",
-      "version": "1",
+      "version": "2",
       "skin_count": 8,
       "author": "werry",
       "description": "Non-Fortnite TADC and Murder Drones ports plus Reg.",
-      "changelog": "Initial sparse category pack.",
+      "changelog": "Refreshed all 8 avatar thumbnails.",
       "default_checked": false,
       "tags": [
         "variety"
@@ -173,184 +173,184 @@
   ],
   "packs": {
     "akittu": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "alastor": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "bunnybone": {
-      "version": "3",
-      "message": "Fixed materials - make sure the plugin is up to date"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "caine": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "camille_battletail": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "catrin_glitch": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "decora_ironmouse": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "doomerbun": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "dotflare_ralsei": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "fortnite_n": {
-      "version": "3",
-      "message": "Fixed materials - make sure the plugin is up to date"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "fortnite_uzi": {
-      "version": "3",
-      "message": "Fixed materials - make sure the plugin is up to date"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "highwire": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "ironmouse": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "jax_nytte": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "kasane_teto": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "kawaii_team_leader": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "kimiko_five_tails": {
-      "version": "4",
-      "message": "Fixed clipping, and more accessories are supported now (masks, visors...) - make sure the plugin is up to date"
+      "version": "5",
+      "message": "Updated avatar thumbnail"
     },
     "kinger": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "laughy_llama": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Added toon lighting for a more even look under low light"
     },
     "meow_skulls": {
-      "version": "3",
-      "message": "Fixed eye animations"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "metalhead_meow_skulls": {
-      "version": "3",
-      "message": "Fixed materials & eye animations - make sure the plugin is up to date"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "monika": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "nanachi_zy0n7": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "natsuki": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "neko": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "noelle": {
-      "version": "2",
-      "message": "Updated author credit to Sifstellation"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "nyanna_n": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "nyanna_sdv": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "nyanna_uzi": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "perlica": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "pomni": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "ralsei": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "raven_team_leader": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "reg": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "renamon": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "rosie": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "sayori": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "selkie": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Fixed eye animations"
     },
     "spice": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "sugar": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "sunspot": {
-      "version": "3",
-      "message": "Added hand fire and frost effects (v2) - make sure the plugin is up to date"
+      "version": "4",
+      "message": "Updated avatar thumbnail"
     },
     "umbra_kainet": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     },
     "veiled_glitch": {
-      "version": "2",
-      "message": "Fixed neck shading seam"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "wolfie": {
-      "version": "2",
-      "message": "Fixes for specular materials when toon lighting is disabled - Update the main mod before downloading"
+      "version": "3",
+      "message": "Updated avatar thumbnail"
     },
     "yuri": {
-      "version": "1",
-      "message": "Initial default skinpack release."
+      "version": "2",
+      "message": "Updated avatar thumbnail"
     }
   }
 }

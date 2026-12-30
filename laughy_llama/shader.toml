@@ -1,115 +1,63 @@
+# Brightness, saturation, lobby light, eyes: laughy_llama_settings.hlsli
+
 [[submesh]]
-name = "laughy_llama"
+name = "laughy_llama_base"
 profile_id = "auto"
 priority = 20
 enabled = true
+custom_hlsl = "ll_base.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
 texture_hash = "auto"
 
-toon_enabled = true
-ramp = "ramp.png"
-shadow_threshold = 0.40
-shadow_smoothness = 0.20
-shadow_tint = [0.76, 0.74, 0.88]
-lit_plateau = 1.08
-shadow_floor = 0.52
-flatness = 0.50
-pbr_blend = 0.0
-
-rim_enabled = true
-rim_color = [0.86, 0.80, 1.00]
-rim_power = 4.2
-rim_intensity = 0.20
-rim_light_mask = 0.65
-
-outline_enabled = false
-emissive_enabled = false
-
-custom_hlsl = "toon_smooth_rim.hlsl"
-
 [[submesh]]
-name = "laughy_llama_nose"
+name = "laughy_llama_fur"
 profile_id = "auto"
 priority = 30
 enabled = true
-texture_hashes = [0xA7A7530E1C3CE30D]
-
-toon_enabled = true
-ramp = "ramp.png"
-shadow_threshold = 0.40
-shadow_smoothness = 0.20
-shadow_tint = [0.76, 0.74, 0.88]
-lit_plateau = 1.08
-shadow_floor = 0.52
-flatness = 0.50
-pbr_blend = 0.0
-
-rim_enabled = true
-rim_color = [1.00, 0.92, 0.80]
-rim_power = 4.2
-rim_intensity = 0.16
-rim_light_mask = 0.65
-
+custom_hlsl = "ll_fur.hlsl"
+toon_enabled = false
+rim_enabled = false
 outline_enabled = false
 emissive_enabled = false
-
-custom_hlsl = "toon_smooth_rim_glow.hlsl"
-matcap_tint = [0.45, 0.80, 1.35]
+texture_hashes = [0xA7A70DA6E09B7B72, 0xA7A7010F242C8135, 0xA7A7995A3CB7D942, 0xA7A707D6F747C018, 0xA7A7CE71235604D4, 0xA7A7AF79811DE3D5]
 
 [[submesh]]
-name = "laughy_llama_horn"
+name = "laughy_llama_head_glow"
 profile_id = "auto"
 priority = 30
 enabled = true
-texture_hashes = [0xA7A7FA1B6485E66C]
-
-toon_enabled = true
-ramp = "ramp.png"
-shadow_threshold = 0.40
-shadow_smoothness = 0.20
-shadow_tint = [0.76, 0.74, 0.88]
-lit_plateau = 1.08
-shadow_floor = 0.52
-flatness = 0.50
-pbr_blend = 0.0
-
-rim_enabled = true
-rim_color = [1.00, 0.95, 1.00]
-rim_power = 4.2
-rim_intensity = 0.12
-rim_light_mask = 0.65
-
+custom_hlsl = "ll_fur_glow.hlsl"
+toon_enabled = false
+rim_enabled = false
 outline_enabled = false
 emissive_enabled = false
-
-custom_hlsl = "toon_smooth_rim_glow.hlsl"
+texture_hashes = [0xA7A7530E1C3CE30D, 0xA7A7FA1B6485E66C]
 matcap_tint = [0.45, 0.80, 1.35]
+
+[[submesh]]
+name = "laughy_llama_gear"
+profile_id = "auto"
+priority = 30
+enabled = true
+custom_hlsl = "ll_gear.hlsl"
+toon_enabled = false
+rim_enabled = false
+outline_enabled = false
+emissive_enabled = false
+texture_hashes = [0xA7A73B2236F21F36, 0xA7A71767B73D6733, 0xA7A7F664486A9332, 0xA7A7CF2D4F58A4F0, 0xA7A754FBA7619C69, 0xA7A71E879265C3F7, 0xA7A741494BDDF9AA, 0xA7A7BACDF85BCC8F, 0xA7A732264FCF4546, 0xA7A71AF444C6EAB5, 0xA7A7C7806FCEF960, 0xA7A7975AC823059D, 0xA7A7BE80035E46EE, 0xA7A76C0A4181BB4D, 0xA7A7AE759359CCF7, 0xA7A749BA39CC7264]
 
 [[submesh]]
 name = "laughy_llama_watch"
 profile_id = "auto"
 priority = 30
 enabled = true
-texture_hashes = [0xA7A7F1C17983968A, 0xA7A7DDA65D8F5EED, 0xA7A71EF005C62E7F, 0xA7A7B810EE9B5BA6]
-
-toon_enabled = true
-ramp = "ramp.png"
-shadow_threshold = 0.40
-shadow_smoothness = 0.20
-shadow_tint = [0.76, 0.74, 0.88]
-lit_plateau = 1.08
-shadow_floor = 0.52
-flatness = 0.50
-pbr_blend = 0.0
-
-rim_enabled = true
-rim_color = [1.00, 0.92, 0.84]
-rim_power = 4.2
-rim_intensity = 0.16
-rim_light_mask = 0.65
-
+custom_hlsl = "ll_gear_glow.hlsl"
+toon_enabled = false
+rim_enabled = false
 outline_enabled = false
 emissive_enabled = false
-
-custom_hlsl = "toon_smooth_rim_glow.hlsl"
+texture_hashes = [0xA7A7F1C17983968A, 0xA7A7DDA65D8F5EED, 0xA7A71EF005C62E7F, 0xA7A7B810EE9B5BA6]
 matcap_tint = [0.45, 0.80, 1.35]
-
